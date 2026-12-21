@@ -1,294 +1,105 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNMESH - QR: THE SEQUENCE</title>
-<script src="https://unpkg.com/html5-qrcode"></script>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNMESH – QR: THE SEQUENCE</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090b13;color:#fff;
- font-family:Arial,sans-serif;min-height:100vh;
-}
-.container{max-width:650px;margin:auto;padding:25px 18px}
-.logo{text-align:center;margin:35px 0}
-.logo small{letter-spacing:5px;color:#d3a85c}
-.logo h1{font-size:38px;letter-spacing:4px;margin:12px 0}
-.logo p{color:#aaa;letter-spacing:3px}
-.panel{
- background:#151a27;border:1px solid #30394b;
- border-radius:15px;padding:23px;margin-top:20px;
-}
-h2{margin-top:0}
-label{display:block;color:#aaa;margin:17px 0 8px}
-input,select{
- width:100%;padding:14px;border-radius:8px;
- border:1px solid #46516a;background:#0d1220;
- color:white;font-size:16px;
-}
-button{
- width:100%;padding:14px;border:0;border-radius:8px;
- background:#d3a85c;color:#111;font-weight:bold;
- font-size:15px;margin-top:17px;cursor:pointer;
-}
-button.secondary{background:#30394b;color:white}
-button.danger{background:#8d3030;color:white}
-.hidden{display:none!important}
-.muted{color:#9ba4b6;font-size:13px}
-.progress{
- display:grid;grid-template-columns:repeat(6,1fr);
- gap:9px;margin-top:18px;
-}
-.number{
- padding:13px 5px;text-align:center;
- border-radius:7px;background:#252d3e;color:#9ba4b6;
-}
-.number.done{background:#315b47;color:white}
-.number.current{background:#d3a85c;color:#111;font-weight:bold}
-.status{
- padding:14px;border-radius:9px;
- background:#202a3a;margin-top:18px;line-height:1.5;
-}
-#reader{width:100%;margin-top:15px}
-.footer{text-align:center;color:#737e91;font-size:12px;margin:30px 0}
-</style>
-</head>
-<body>
-<div class="container">
+*{box-sizing:border-box}body{margin:0;background:#0b0b14;color:#eee;font-family:system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;padding:14px}h1{margin:6px 0;font-size:22px;color:#ffd24a;letter-spacing:1px}
+h3{margin:10px 0 6px}.c{background:#161628;border:1px solid #2c2c4a;border-radius:12px;padding:14px;margin:10px 0}
+input,select,button{font-size:16px;padding:10px;border-radius:8px;border:1px solid #444;background:#0f0f1d;color:#eee;width:100%;margin:5px 0}
+button{background:#ffd24a;color:#111;font-weight:700;border:0;cursor:pointer}button.g{background:#2a2a48;color:#eee}
+button.r{background:#d9433b;color:#fff}button.ok{background:#2fb36a;color:#fff}button.s{width:auto;padding:5px 8px;font-size:12px;margin:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}.hide{display:none}
+.bx{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.bx div{padding:12px 0;text-align:center;border-radius:8px;background:#222238;font-weight:700}
+.bx .d{background:#2fb36a}.bx .n{background:#ffd24a;color:#111}
+.m{padding:12px;border-radius:8px;background:#222238;margin:8px 0;font-size:17px}.e{color:#ff7b72}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #2c2c4a;text-align:left}
+.sc{overflow-x:auto}#reader{width:100%}.tabs button{width:auto;margin:2px}
+</style></head><body><div class="w">
+<h1>UNMESH · QR: THE SEQUENCE</h1><div id="top" class="hide row" style="justify-content:space-between"><span id="who"></span><button class="g s" onclick="logout()">Logout</button></div>
 
-<div class="logo">
- <small>THE COLLEGE FEST EXPERIENCE</small>
- <h1>UNMESH</h1>
- <p>QR: THE SEQUENCE</p>
+<div id="login" class="c"><h3>Login</h3>
+<select id="role" onchange="fill()"><option value="cc">CC (Participant)</option><option value="vol">Volunteer</option><option value="admin">Admin</option></select>
+<select id="name"></select><input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+<button onclick="doLogin()">Login</button><div id="lerr" class="e"></div></div>
+
+<div id="part" class="hide"><div class="c"><div id="pcc" style="font-size:20px;font-weight:800"></div><div class="bx" id="bx"></div>
+<div class="m" id="pst"></div><div class="m hide" id="pmsg"></div>
+<div id="pdare" class="m hide" style="border:2px solid #ffd24a"></div>
+<button id="sbtn" onclick="toggleScan()">📷 Scan QR</button><div id="reader"></div></div></div>
+
+<div id="vol" class="hide"><div class="c"><h3 id="vtitle"></h3><div id="vbody" class="m">Koi pending Dare nahi.</div></div></div>
+
+<div id="adm" class="hide"><div class="c"><div class="row">
+<button class="ok" onclick="A('startGame','Sab CC start karein?')">▶ Start Game</button><button class="g" onclick="A('pauseGame')">⏸ Pause</button>
+<button class="g" onclick="A('resumeGame')">⏯ Resume</button><button class="r" onclick="A('endGame','Game END karein?')">⏹ End</button>
+<button class="r" onclick="A('freeze','EMERGENCY FREEZE?')">🧊 Freeze</button><button class="g" onclick="A('unfreeze')">Unfreeze</button></div>
+<div id="gst" style="margin-top:6px"></div></div>
+<div class="tabs"><button onclick="tab('live')">Live</button><button class="g" onclick="tab('logs')">Logs</button><button class="g" onclick="tab('rank')">Ranking</button><button class="g" onclick="tab('manage')">Manage</button></div>
+<div class="c sc" id="atab"></div></div>
 </div>
-
-<section id="loginScreen" class="panel">
- <h2>Participant Login</h2>
- <p class="muted">Enter your CC details to access the game.</p>
-
- <label>Select your CC</label>
- <select id="ccSelect">
-  <option value="">Choose your CC</option>
-  <option>THE DARK KNIGHT</option>
-  <option>BANE</option>
-  <option>INJUSTICE</option>
-  <option>SHAZAM</option>
-  <option>BLACK ADAM</option>
-  <option>DARK SIED</option>
-  <option>TEEN TITANS</option>
- </select>
-
- <label>CC PIN</label>
- <input id="pinInput" type="password" inputmode="numeric"
- placeholder="Enter your PIN" maxlength="6">
-
- <button onclick="login()">ENTER GAME</button>
- <p class="muted">Demo mode: PIN is not yet verified by a secure backend.</p>
-</section>
-
-<section id="gameScreen" class="hidden">
- <div class="panel">
-  <p class="muted">CURRENT CC</p>
-  <h2 id="ccName"></h2>
-  <div class="status" id="gameStatus">
-   Your sequence begins at 1.
-  </div>
-
-  <h3>YOUR SEQUENCE</h3>
-  <div class="progress" id="progress"></div>
-
-  <p class="muted" id="nextNumber">Next required number: 1</p>
- </div>
-
- <div class="panel">
-  <h2>QR Scanner</h2>
-  <p class="muted">Allow camera access to scan a QR code.</p>
-  <div id="reader"></div>
-  <button onclick="startScanner()">START CAMERA SCANNER</button>
-  <button class="secondary" onclick="stopScanner()">STOP SCANNER</button>
-
-  <label>Manual QR ID (for testing)</label>
-  <input id="manualQR" placeholder="Example: QR001">
-  <button onclick="manualScan()">TEST QR</button>
- </div>
-
- <button class="danger" onclick="logout()">LOG OUT</button>
-</section>
-
-<div class="footer">
- UNMESH • QR: THE SEQUENCE • PROTOTYPE
-</div>
-</div>
-
 <script>
-const ccList=[
- "THE DARK KNIGHT","BANE","INJUSTICE","SHAZAM",
- "BLACK ADAM","DARK SIED","TEEN TITANS"
-];
+const API="https://script.google.com/macros/s/AKfycbx22yKLrake1HaZ8xYkOJXEKj0Vn1rG_Vzgcl5_SBU6IM2fDCI2gg3EDbqZMAa2fwKHKw/exec";
+const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,st=null,T="live",poll=null;
+async function api(action,o={}){const r=await fetch(API,{method:"POST",body:JSON.stringify({action,token:S&&S.token,...o})});const j=await r.json();
+ if(!j.ok){if(/Session/.test(j.error)&&S)logout();throw new Error(j.error)}return j.data}
+const ms=x=>{x=Math.floor(x/1000);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0")};
+const tm=x=>x?new Date(x).toLocaleTimeString():"";
+function fill(){const r=$("role").value;$("name").classList.toggle("hide",r==="admin");$("name").innerHTML=(r==="cc"?L.ccs:L.volunteers).map(n=>`<option>${n}</option>`).join("")}
+async function init(){const q=new URLSearchParams(location.search).get("id");if(q){sessionStorage.setItem("pq",q);history.replaceState(null,"",location.pathname)}
+ try{L=await api("lists");fill()}catch(e){$("lerr").textContent="Server se connect nahi hua: "+e.message}
+ if(S)enter()}
+async function doLogin(){$("lerr").textContent="";try{const r=$("role").value;S=await api("login",{role:r,name:r==="admin"?"admin":$("name").value,pin:$("pin").value});localStorage.setItem("u",JSON.stringify(S));$("pin").value="";enter()}catch(e){$("lerr").textContent=e.message}}
+function logout(){S=null;localStorage.removeItem("u");clearInterval(poll);stopScan();["part","vol","adm","top"].forEach(i=>$(i).classList.add("hide"));$("login").classList.remove("hide")}
+function enter(){$("login").classList.add("hide");$("top").classList.remove("hide");$("who").textContent=S.name+" ("+S.role+")";
+ ["part","vol","adm"].forEach(i=>$(i).classList.add("hide"));clearInterval(poll);
+ const f=S.role==="cc"?pm:S.role==="vol"?vm:am;$({cc:"part",vol:"vol",admin:"adm"}[S.role]).classList.remove("hide");f();poll=setInterval(f,S.role==="admin"?4000:3500)}
 
-let currentCC="";
-let progress=1;
-let scanner=null;
-let scannerRunning=false;
-let lastScan="";
+/* ---- participant ---- */
+function prender(d){$("pcc").textContent=d.cc;$("bx").innerHTML=Array.from({length:12},(_,i)=>`<div class="${i+1<d.next?"d":i+1==d.next?"n":""}">${i+1}</div>`).join("");
+ $("pst").textContent=d.status==="Finished"?"🏆 Aapne sequence complete kar liya!":d.status==="Running"?"Agla number dhundo: "+d.next:d.status==="Not Started"?"Game abhi shuru nahi hua. Admin ka wait karo.":d.status==="Paused"?"Game abhi paused hai.":"Game khatam ho chuka hai.";
+ const p=$("pdare");if(d.pending){p.classList.remove("hide");p.innerHTML="<b>"+d.pending.dare+"</b><br>"+d.pending.instruction+"<br><br>👉 Ye volunteer ke saamne poora karo. Volunteer verify karega, tab tak scan band hai."}else p.classList.add("hide");
+ $("sbtn").disabled=!!d.pending||d.status!=="Running"}
+async function pm(){try{const d=await api("me");prender(d);const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
+async function scan(qr){if(busy)return;busy=true;try{const d=await api("scan",{qr});prender(d);msg(d.message)}catch(e){msg(e.message,1)}busy=false}
+function msg(t,er){const m=$("pmsg");m.classList.remove("hide");m.className="m"+(er?" e":"");m.textContent=t}
+function xid(t){try{const u=new URL(t);t=u.searchParams.get("id")||u.pathname.split("/").filter(Boolean).pop()||t}catch(e){}return String(t).trim().toUpperCase()}
+async function toggleScan(){if(sc){stopScan();return}sc=new Html5Qrcode("reader");$("sbtn").textContent="⏹ Camera band karo";
+ try{await sc.start({facingMode:"environment"},{fps:10,qrbox:240},t=>{stopScan();scan(xid(t))})}catch(e){msg("Camera nahi chala: "+e,1);stopScan()}}
+function stopScan(){if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("sbtn").textContent="📷 Scan QR"}
 
-function login(){
- const cc=document.getElementById("ccSelect").value;
- const pin=document.getElementById("pinInput").value;
+/* ---- volunteer ---- */
+async function vm(){try{const d=await api("vPending");$("vtitle").textContent="CC: "+d.cc;const b=$("vbody");
+ if(!d.pending){b.innerHTML="Koi pending Dare nahi. Wait karo...";return}
+ b.innerHTML=`<b>${d.pending.dare}</b><br>${d.pending.instruction}<br><br>Kya ${d.cc} ne ye aapke saamne poora kiya?<div class="row"><button class="ok" onclick="vf(true)">✅ Completed</button><button class="r" onclick="vf(false)">❌ Not Completed (+2 min)</button></div>`}catch(e){}}
+async function vf(ok){if(!confirm(ok?"Completed confirm?":"Not Completed? 2 min penalty lagegi"))return;try{await api("verify",{ok});vm()}catch(e){alert(e.message)}}
 
- if(!cc){alert("Please select your CC.");return;}
- if(!/^[0-9]{4,6}$/.test(pin)){
-  alert("Enter a 4 to 6 digit demo PIN.");return;
- }
-
- currentCC=cc;
- progress=Number(localStorage.getItem("demo_"+cc)||1);
- if(progress<1||progress>12)progress=1;
-
- document.getElementById("ccName").textContent=cc;
- document.getElementById("loginScreen").classList.add("hidden");
- document.getElementById("gameScreen").classList.remove("hidden");
- renderProgress();
-}
-
-function renderProgress(){
- const area=document.getElementById("progress");
- area.innerHTML="";
-
- for(let i=1;i<=12;i++){
-  const box=document.createElement("div");
-  box.className="number";
-  box.textContent=i;
-  if(i<progress)box.classList.add("done");
-  if(i===progress)box.classList.add("current");
-  area.appendChild(box);
- }
-
- document.getElementById("nextNumber").textContent=
- progress<=12?"Next required number: "+progress:"Sequence completed!";
-}
-
-function showStatus(message){
- document.getElementById("gameStatus").textContent=message;
-}
-
-function resetSequence(reason){
- progress=1;
- saveProgress();
- renderProgress();
- showStatus(reason+" Sequence reset to 1.");
-}
-
-function saveProgress(){
- localStorage.setItem("demo_"+currentCC,String(progress));
-}
-
-function processQR(raw){
- const id=raw.trim().toUpperCase();
-
- if(id===lastScan)return;
- lastScan=id;
- setTimeout(()=>{lastScan="";},1800);
-
- const match=id.match(/QR0*(\d+)/);
- if(!match){
-  showStatus("Invalid QR code. Please scan a valid Unmesh QR.");
-  return;
- }
-
- const qrNumber=Number(match[1]);
- if(qrNumber<1||qrNumber>50){
-  showStatus("This QR ID is not valid.");
-  return;
- }
-
- // DEMO MAPPING ONLY:
- // QR001-QR012 = Number 1-12
- // QR013-QR037 = Dare
- // QR038-QR050 = Blank
-
- if(qrNumber<=12){
-  const scannedNumber=qrNumber;
-
-  if(scannedNumber===progress){
-   progress++;
-   saveProgress();
-   renderProgress();
-
-   if(progress===13){
-    showStatus("Congratulations! Sequence 1 to 12 completed!");
-   }else{
-    showStatus("Correct number! Your next number is "+progress+".");
-   }
-  }else{
-   resetSequence("Wrong number scanned.");
-  }
- }
- else if(qrNumber<=37){
-  resetSequence("Dare QR detected. Volunteer verification is not connected yet.");
- }
- else{
-  resetSequence("Blank QR detected.");
- }
-}
-
-function manualScan(){
- const value=document.getElementById("manualQR").value;
- if(!value.trim()){alert("Enter a QR ID.");return;}
- processQR(value);
- document.getElementById("manualQR").value="";
-}
-
-async function startScanner(){
- if(scannerRunning)return;
-
- if(!window.Html5Qrcode){
-  showStatus("Scanner library could not load. Check internet connection.");
-  return;
- }
-
- scanner=new Html5Qrcode("reader");
-
- try{
-  await scanner.start(
-   {facingMode:"environment"},
-   {fps:10,qrbox:{width:230,height:230}},
-   (decodedText)=>{
-    let value=decodedText.trim();
-    try{
-     const url=new URL(value);
-     value=url.searchParams.get("id")||url.pathname.split("/").pop();
-    }catch(e){}
-    processQR(value);
-   },
-   ()=>{}
-  );
-  scannerRunning=true;
-  showStatus("Camera scanner is active. Scan a QR code.");
- }catch(error){
-  showStatus("Camera unavailable. Use HTTPS and allow camera permission.");
- }
-}
-
-async function stopScanner(){
- if(scanner && scannerRunning){
-  try{
-   await scanner.stop();
-   scanner.clear();
-  }catch(e){}
-  scannerRunning=false;
- }
-}
-
-async function logout(){
- await stopScanner();
- currentCC="";
- document.getElementById("pinInput").value="";
- document.getElementById("gameScreen").classList.add("hidden");
- document.getElementById("loginScreen").classList.remove("hidden");
-}
-</script>
-</body>
-</html>
+/* ---- admin ---- */
+async function am(){try{st=await api("state");ar()}catch(e){}}
+async function A(a,c,o={}){if(c&&!confirm(c))return;try{const d=await api(a,o);if(d&&d.pin)prompt("Naya PIN (sirf ek baar dikhega, note kar lo):",d.pin);else if(d&&d.ccs)st=d;ar()}catch(e){alert(e.message)}}
+function tab(t){T=t;ar()}
+function ar(){if(!st)return;$("gst").textContent="Game: "+st.game;const h={live:live,logs:logs,rank:rank,manage:manage}[T]();$("atab").innerHTML=h}
+function live(){const q=(n)=>`'${n.replace(/'/g,"\\'")}'`;
+ return`<table><tr><th>CC</th><th>Status</th><th>Next</th><th>Scans</th><th>Resets</th><th>Dare ✓/✗</th><th>Penalty</th><th>Actual</th><th>Adjusted</th><th>Actions</th></tr>`+st.ccs.map(c=>`<tr><td><b>${c.name}</b>${c.pending?"<br>⚠ Dare pending "+c.pending:""}</td><td>${c.status}</td><td>${c.next}</td><td>${c.scans}</td><td>${c.resets}</td><td>${c.daresDone}/${c.daresFailed}</td><td>${c.penaltySec/60}m</td><td>${ms(c.actualMs)}</td><td>${ms(c.adjustedMs)}</td><td>
+ <button class="s" onclick="A('startCC',0,{cc:${q(c.name)}})">Start</button><button class="s r" onclick="A('stopCC','Stop?',{cc:${q(c.name)}})">Stop</button><button class="s g" onclick="A('resetCC','Reset to 1?',{cc:${q(c.name)}})">Reset</button><button class="s g" onclick="sp(${q(c.name)})">Set#</button><button class="s g" onclick="pen(${q(c.name)})">±Pen</button>
+ ${c.pending?`<button class="s ok" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:true})">✓</button><button class="s r" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:false})">✗</button>`:""}</td></tr>`).join("")+"</table>"}
+function sp(n){const v=prompt("Naya next number (1-12):");if(v)A("setProgress",0,{cc:n,value:v})}
+function pen(n){const v=prompt("Penalty seconds (+ ya -), jaise 120 ya -120:");if(v)A("addPenalty",0,{cc:n,value:v})}
+function logs(){return"<h3>Scan logs</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Result</th><th>Action</th><th>Prog</th></tr>"+st.logs.map(r=>`<tr>${[tm(r[0]),r[1],r[2],r[3],r[4],r[5]].map(x=>"<td>"+x+"</td>").join("")}</tr>`).join("")+"</table><h3>Dare log</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Dare</th><th>By</th><th>Decision</th></tr>"+st.dares.map(r=>`<tr>${[tm(r[0]),r[1],r[2],r[3],r[4],r[5]].map(x=>"<td>"+x+"</td>").join("")}</tr>`).join("")+"</table>"}
+function rank(){return"<h3>Final Ranking (adjusted time)</h3><table><tr><th>#</th><th>CC</th><th>Actual</th><th>Penalty</th><th>Adjusted</th><th>Resets</th><th></th></tr>"+(st.ranking.map(r=>`<tr><td>${r.rank}</td><td>${r.name}</td><td>${ms(r.actualMs)}</td><td>${r.penaltySec/60}m</td><td><b>${ms(r.adjustedMs)}</b></td><td>${r.resets}</td><td>${r.qualified?"✅ Top 4":""}</td></tr>`).join("")||"<tr><td colspan=7>Abhi koi CC finish nahi hui</td></tr>")+"</table><p>Tie-break: adjusted → actual → kam resets.</p>"}
+function manage(){return`<h3>CC</h3><div class="row"><button onclick="ac()">+ Add CC</button><button class="r" onclick="rc()">− Remove CC</button><button class="g" onclick="rp('cc')">New PIN (CC)</button></div>
+<h3>Volunteer</h3><div class="row"><button onclick="av()">+ Add Volunteer</button><button class="r" onclick="rv()">− Remove</button><button class="g" onclick="as()">Assign to CC</button><button class="g" onclick="rp('vol')">New PIN (Volunteer)</button></div>
+<h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions abhi Google Sheet ke "QR Database" tab, column D mein edit hote hain.</p>`}
+function ac(){const n=prompt("CC ka naam:");if(n)A("addCC",0,{name:n.trim().toUpperCase()})}
+function rc(){const n=prompt("Kaun sa CC hatana hai? (exact naam)");if(n&&confirm(n+" ko hatayein?"))A("removeCC",0,{cc:n})}
+function av(){const n=prompt("Volunteer ka naam:"),c=n&&prompt("Kis CC ke liye? (exact naam)");if(n&&c)A("addVolunteer",0,{name:n,cc:c})}
+function rv(){const n=prompt("Volunteer ka exact naam:");if(n&&confirm("Hatayein?"))A("removeVolunteer",0,{name:n})}
+function as(){const n=prompt("Volunteer ka naam:"),c=n&&prompt("Naya CC:");if(n&&c)A("assignVolunteer",0,{name:n,cc:c})}
+function rp(role){const n=prompt("Exact naam:");if(n&&confirm("Naya PIN banayein? Purana band ho jayega"))A("regenPin",0,{role,name:n})}
+function printQR(){const base=location.origin+location.pathname,box=document.createElement("div"),imgs=[];
+ for(let i=1;i<=50;i++){const id="QR"+String(i).padStart(3,"0");box.innerHTML="";new QRCode(box,{text:base+"?id="+id,width:256,height:256,correctLevel:QRCode.CorrectLevel.H});imgs.push([id,box.querySelector("canvas").toDataURL()])}
+ const w=window.open("");w.document.write("<style>body{font-family:sans-serif}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.q{text-align:center;border:1px dashed #999;padding:6px;page-break-inside:avoid}img{width:100%}</style><div class=g>"+imgs.map(x=>`<div class=q><img src="${x[1]}"><b>${x[0]}</b></div>`).join("")+"</div>");w.document.close();setTimeout(()=>w.print(),500)}
+init();
+</script></body></html>
