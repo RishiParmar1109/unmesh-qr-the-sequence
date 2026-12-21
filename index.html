@@ -1,33 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNMESH – QR: THE SEQUENCE</title>
+<title>UNMESH 2K27 · QR: THE SEQUENCE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0b14;color:#eee;font-family:system-ui,sans-serif}
-.w{max-width:1100px;margin:auto;padding:14px}h1{margin:6px 0;font-size:22px;color:#ffd24a;letter-spacing:1px}
-h3{margin:10px 0 6px}.c{background:#161628;border:1px solid #2c2c4a;border-radius:12px;padding:14px;margin:10px 0}
-input,select,button{font-size:16px;padding:10px;border-radius:8px;border:1px solid #444;background:#0f0f1d;color:#eee;width:100%;margin:5px 0}
-button{background:#ffd24a;color:#111;font-weight:700;border:0;cursor:pointer}button.g{background:#2a2a48;color:#eee}
-button.r{background:#d9433b;color:#fff}button.ok{background:#2fb36a;color:#fff}button.s{width:auto;padding:5px 8px;font-size:12px;margin:1px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}.hide{display:none}
-.bx{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.bx div{padding:12px 0;text-align:center;border-radius:8px;background:#222238;font-weight:700}
-.bx .d{background:#2fb36a}.bx .n{background:#ffd24a;color:#111}
-.m{padding:12px;border-radius:8px;background:#222238;margin:8px 0;font-size:17px}.e{color:#ff7b72}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #2c2c4a;text-align:left}
-.sc{overflow-x:auto}#reader{width:100%}.tabs button{width:auto;margin:2px}
-</style></head><body><div class="w">
-<h1>UNMESH · QR: THE SEQUENCE</h1><div id="top" class="hide row" style="justify-content:space-between"><span id="who"></span><button class="g s" onclick="logout()">Logout</button></div>
+:root{--g:#f5c518;--bg:#05060b;--card:rgba(14,17,28,.88);--ln:#2a3150}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:#e9ecf5;font-family:Rajdhani,system-ui,sans-serif;font-size:17px}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 45% at 50% -5%,rgba(245,197,24,.28),transparent 70%),linear-gradient(#0a0d18,#05060b)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:url(logo.png) center/min(80vw,520px) no-repeat;opacity:.07;pointer-events:none}
+.sky{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:-1;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath fill='%23090c17' d='M0 100V60h20V40h18v30h14V25h22v45h16V50h20V30h16v40h18V55h24V20h20v50h16V45h22v25h18V35h20v40h16V50h24V28h18v42h20V58h20v42z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.w{max-width:1100px;margin:auto;padding:14px 14px 150px}
+h1,h2,h3{font-family:"Bebas Neue",sans-serif;letter-spacing:2px;font-weight:400;margin:6px 0}h3{color:var(--g);font-size:24px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:12px 0;backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(245,197,24,.05),0 10px 30px rgba(0,0,0,.5)}
+input,select,button{font:inherit;font-size:17px;padding:11px;border-radius:9px;border:1px solid var(--ln);background:#0b0e1a;color:#fff;width:100%;margin:5px 0}
+button{background:linear-gradient(#ffd83d,#e0ac00);color:#111;font-weight:700;border:0;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:transform .08s}
+button:active{transform:scale(.96)}button:disabled{opacity:.45}button.g{background:#1d2440;color:#e9ecf5}button.r{background:#c93a34;color:#fff}button.ok{background:#22a35e;color:#fff}
+button.s{width:auto;padding:5px 9px;font-size:12px;margin:1px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}.hide{display:none!important}
+.hero{text-align:center;padding:40px 10px}.hero img{width:130px;max-width:40vw;filter:drop-shadow(0 0 18px rgba(245,197,24,.5))}
+.tag{color:var(--g);letter-spacing:5px;font-size:14px}.hero h2{font-size:clamp(22px,5vw,34px);color:#cfd5ea}.hero h1{font-size:clamp(64px,19vw,140px);line-height:.9;color:var(--g);text-shadow:0 0 30px rgba(245,197,24,.55)}
+.hero .sub{font-size:clamp(20px,5vw,30px);letter-spacing:6px;margin:8px 0 26px}.hero button{max-width:300px;font-size:22px;padding:15px}
+.bx{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0}.bx div{padding:13px 0;text-align:center;border-radius:9px;background:#161b30;font-family:"Bebas Neue";font-size:24px;border:1px solid var(--ln)}
+.bx .d{background:#22a35e;border-color:#22a35e}.bx .n{background:var(--g);color:#111;box-shadow:0 0 16px var(--g)}
+.m{padding:13px;border-radius:9px;background:#141a2e;margin:9px 0;border-left:4px solid var(--g)}.e{color:#ff7b72;border-color:#ff7b72}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--g)}.sc{overflow-x:auto}#reader{width:100%}
+.tabs button{width:auto;margin:2px}#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:9;box-shadow:0 0 8px var(--g)}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#000c;border:1px solid var(--g);padding:8px 16px;border-radius:20px;z-index:9}
+</style></head><body><div class="sky"></div><div id="bar"></div><div id="toast" class="hide"></div><div class="w">
 
-<div id="login" class="c"><h3>Login</h3>
+<div id="welcome" class="hero"><img src="logo.png" alt="" onerror="this.style.display='none'">
+<div class="tag">DC UNIVERSE · DETECTIVE EDITION</div><h2>WELCOME TO PRE-EVENT FOR</h2><h1>UNMESH 2K27</h1>
+<div class="sub">QR : THE SEQUENCE</div><button onclick="go()">▶ Start</button></div>
+
+<div id="top" class="hide row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">UNMESH 2K27 · QR: THE SEQUENCE</h3><span id="who"></span><button class="g s" onclick="logout()">Logout</button></div>
+
+<div id="login" class="c hide" style="max-width:460px;margin:30px auto"><h3>🦇 Agent Login</h3>
 <select id="role" onchange="fill()"><option value="cc">CC (Participant)</option><option value="vol">Volunteer</option><option value="admin">Admin</option></select>
-<select id="name"></select><input id="pin" type="password" inputmode="numeric" placeholder="PIN">
-<button onclick="doLogin()">Login</button><div id="lerr" class="e"></div></div>
+<select id="name"></select><input id="pin" type="password" inputmode="numeric" placeholder="PIN" onkeydown="if(event.key==='Enter')doLogin()">
+<button onclick="doLogin()">Enter</button><div id="lerr" class="e"></div></div>
 
-<div id="part" class="hide"><div class="c"><div id="pcc" style="font-size:20px;font-weight:800"></div><div class="bx" id="bx"></div>
-<div class="m" id="pst"></div><div class="m hide" id="pmsg"></div>
-<div id="pdare" class="m hide" style="border:2px solid #ffd24a"></div>
+<div id="part" class="hide"><div class="c"><h2 id="pcc" style="font-size:34px;color:var(--g)"></h2><div class="bx" id="bx"></div>
+<div class="m" id="pst"></div><div class="m hide" id="pmsg"></div><div id="pdare" class="m hide"></div>
 <button id="sbtn" onclick="toggleScan()">📷 Scan QR</button><div id="reader"></div></div></div>
 
 <div id="vol" class="hide"><div class="c"><h3 id="vtitle"></h3><div id="vbody" class="m">Koi pending Dare nahi.</div></div></div>
@@ -36,63 +50,68 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 <button class="ok" onclick="A('startGame','Sab CC start karein?')">▶ Start Game</button><button class="g" onclick="A('pauseGame')">⏸ Pause</button>
 <button class="g" onclick="A('resumeGame')">⏯ Resume</button><button class="r" onclick="A('endGame','Game END karein?')">⏹ End</button>
 <button class="r" onclick="A('freeze','EMERGENCY FREEZE?')">🧊 Freeze</button><button class="g" onclick="A('unfreeze')">Unfreeze</button></div>
-<div id="gst" style="margin-top:6px"></div></div>
+<div id="gst" style="margin-top:6px;color:var(--g)"></div></div>
 <div class="tabs"><button onclick="tab('live')">Live</button><button class="g" onclick="tab('logs')">Logs</button><button class="g" onclick="tab('rank')">Ranking</button><button class="g" onclick="tab('manage')">Manage</button></div>
 <div class="c sc" id="atab"></div></div>
 </div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbx22yKLrake1HaZ8xYkOJXEKj0Vn1rG_Vzgcl5_SBU6IM2fDCI2gg3EDbqZMAa2fwKHKw/exec";
-const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,st=null,T="live",poll=null;
-async function api(action,o={}){const r=await fetch(API,{method:"POST",body:JSON.stringify({action,token:S&&S.token,...o})});const j=await r.json();
- if(!j.ok){if(/Session/.test(j.error)&&S)logout();throw new Error(j.error)}return j.data}
+const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,acting=false,st=null,T="live",poll=null,pend=0;
+function ld(on){pend+=on?1:-1;$("bar").style.width=pend>0?"85%":"100%";$("bar").style.transition=pend>0?"width 2.5s":"width .2s";if(pend<=0){pend=0;setTimeout(()=>{if(!pend)$("bar").style.width="0"},250)}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.toggle("hide",!t)}
+async function api(action,o={}){ld(1);try{const r=await fetch(API,{method:"POST",body:JSON.stringify({action,token:S&&S.token,...o})});const j=await r.json();
+ if(!j.ok){if(/Session/.test(j.error)&&S)logout();throw new Error(j.error)}return j.data}finally{ld(0)}}
 const ms=x=>{x=Math.floor(x/1000);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0")};
 const tm=x=>x?new Date(x).toLocaleTimeString():"";
 function fill(){const r=$("role").value;$("name").classList.toggle("hide",r==="admin");$("name").innerHTML=(r==="cc"?L.ccs:L.volunteers).map(n=>`<option>${n}</option>`).join("")}
+function go(){$("welcome").classList.add("hide");$("login").classList.remove("hide")}
 async function init(){const q=new URLSearchParams(location.search).get("id");if(q){sessionStorage.setItem("pq",q);history.replaceState(null,"",location.pathname)}
- try{L=await api("lists");fill()}catch(e){$("lerr").textContent="Server se connect nahi hua: "+e.message}
- if(S)enter()}
-async function doLogin(){$("lerr").textContent="";try{const r=$("role").value;S=await api("login",{role:r,name:r==="admin"?"admin":$("name").value,pin:$("pin").value});localStorage.setItem("u",JSON.stringify(S));$("pin").value="";enter()}catch(e){$("lerr").textContent=e.message}}
+ if(S){$("welcome").classList.add("hide");enter()}else if(q)go();
+ try{L=await api("lists");fill()}catch(e){$("lerr").textContent="Server se connect nahi hua: "+e.message}}
+async function doLogin(){$("lerr").textContent="";toast("Login ho raha hai…");try{const r=$("role").value;S=await api("login",{role:r,name:r==="admin"?"admin":$("name").value,pin:$("pin").value});localStorage.setItem("u",JSON.stringify(S));$("pin").value="";enter()}catch(e){$("lerr").textContent=e.message}toast("")}
 function logout(){S=null;localStorage.removeItem("u");clearInterval(poll);stopScan();["part","vol","adm","top"].forEach(i=>$(i).classList.add("hide"));$("login").classList.remove("hide")}
-function enter(){$("login").classList.add("hide");$("top").classList.remove("hide");$("who").textContent=S.name+" ("+S.role+")";
+function enter(){$("login").classList.add("hide");$("top").classList.remove("hide");$("who").textContent=S.name;
  ["part","vol","adm"].forEach(i=>$(i).classList.add("hide"));clearInterval(poll);
- const f=S.role==="cc"?pm:S.role==="vol"?vm:am;$({cc:"part",vol:"vol",admin:"adm"}[S.role]).classList.remove("hide");f();poll=setInterval(f,S.role==="admin"?4000:3500)}
+ const f=S.role==="cc"?pm:S.role==="vol"?vm:am;$({cc:"part",vol:"vol",admin:"adm"}[S.role]).classList.remove("hide");f();poll=setInterval(f,S.role==="admin"?3000:3000)}
 
-/* ---- participant ---- */
+/* participant */
 function prender(d){$("pcc").textContent=d.cc;$("bx").innerHTML=Array.from({length:12},(_,i)=>`<div class="${i+1<d.next?"d":i+1==d.next?"n":""}">${i+1}</div>`).join("");
  $("pst").textContent=d.status==="Finished"?"🏆 Aapne sequence complete kar liya!":d.status==="Running"?"Agla number dhundo: "+d.next:d.status==="Not Started"?"Game abhi shuru nahi hua. Admin ka wait karo.":d.status==="Paused"?"Game abhi paused hai.":"Game khatam ho chuka hai.";
  const p=$("pdare");if(d.pending){p.classList.remove("hide");p.innerHTML="<b>"+d.pending.dare+"</b><br>"+d.pending.instruction+"<br><br>👉 Ye volunteer ke saamne poora karo. Volunteer verify karega, tab tak scan band hai."}else p.classList.add("hide");
  $("sbtn").disabled=!!d.pending||d.status!=="Running"}
-async function pm(){try{const d=await api("me");prender(d);const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
-async function scan(qr){if(busy)return;busy=true;try{const d=await api("scan",{qr});prender(d);msg(d.message)}catch(e){msg(e.message,1)}busy=false}
+async function pm(){if(busy)return;try{const d=await api("me");prender(d);const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
+async function scan(qr){if(busy)return;busy=true;msg("⏳ Check ho raha hai…");try{const d=await api("scan",{qr});prender(d);msg(d.message)}catch(e){msg(e.message,1)}busy=false}
 function msg(t,er){const m=$("pmsg");m.classList.remove("hide");m.className="m"+(er?" e":"");m.textContent=t}
 function xid(t){try{const u=new URL(t);t=u.searchParams.get("id")||u.pathname.split("/").filter(Boolean).pop()||t}catch(e){}return String(t).trim().toUpperCase()}
 async function toggleScan(){if(sc){stopScan();return}sc=new Html5Qrcode("reader");$("sbtn").textContent="⏹ Camera band karo";
  try{await sc.start({facingMode:"environment"},{fps:10,qrbox:240},t=>{stopScan();scan(xid(t))})}catch(e){msg("Camera nahi chala: "+e,1);stopScan()}}
 function stopScan(){if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("sbtn").textContent="📷 Scan QR"}
 
-/* ---- volunteer ---- */
-async function vm(){try{const d=await api("vPending");$("vtitle").textContent="CC: "+d.cc;const b=$("vbody");
+/* volunteer */
+async function vm(){if(acting)return;try{const d=await api("vPending");$("vtitle").textContent="CC: "+d.cc;const b=$("vbody");
  if(!d.pending){b.innerHTML="Koi pending Dare nahi. Wait karo...";return}
  b.innerHTML=`<b>${d.pending.dare}</b><br>${d.pending.instruction}<br><br>Kya ${d.cc} ne ye aapke saamne poora kiya?<div class="row"><button class="ok" onclick="vf(true)">✅ Completed</button><button class="r" onclick="vf(false)">❌ Not Completed (+2 min)</button></div>`}catch(e){}}
-async function vf(ok){if(!confirm(ok?"Completed confirm?":"Not Completed? 2 min penalty lagegi"))return;try{await api("verify",{ok});vm()}catch(e){alert(e.message)}}
+async function vf(ok){if(acting||!confirm(ok?"Completed confirm?":"Not Completed? 2 min penalty lagegi"))return;acting=true;$("vbody").innerHTML="⏳ Save ho raha hai…";try{await api("verify",{ok})}catch(e){alert(e.message)}acting=false;vm()}
 
-/* ---- admin ---- */
-async function am(){try{st=await api("state");ar()}catch(e){}}
-async function A(a,c,o={}){if(c&&!confirm(c))return;try{const d=await api(a,o);if(d&&d.pin)prompt("Naya PIN (sirf ek baar dikhega, note kar lo):",d.pin);else if(d&&d.ccs)st=d;ar()}catch(e){alert(e.message)}}
+/* admin */
+async function am(){if(acting)return;try{st=await api("state");st.at=Date.now();ar()}catch(e){}}
+async function A(a,c,o={}){if(acting||(c&&!confirm(c)))return;acting=true;toast("⏳ Ho raha hai…");try{const d=await api(a,o);if(d&&d.pin)prompt("Naya PIN (sirf ek baar dikhega, note kar lo):",d.pin);else if(d&&d.ccs){st=d;st.at=Date.now()}ar()}catch(e){alert(e.message)}acting=false;toast("")}
 function tab(t){T=t;ar()}
-function ar(){if(!st)return;$("gst").textContent="Game: "+st.game;const h={live:live,logs:logs,rank:rank,manage:manage}[T]();$("atab").innerHTML=h}
-function live(){const q=(n)=>`'${n.replace(/'/g,"\\'")}'`;
- return`<table><tr><th>CC</th><th>Status</th><th>Next</th><th>Scans</th><th>Resets</th><th>Dare ✓/✗</th><th>Penalty</th><th>Actual</th><th>Adjusted</th><th>Actions</th></tr>`+st.ccs.map(c=>`<tr><td><b>${c.name}</b>${c.pending?"<br>⚠ Dare pending "+c.pending:""}</td><td>${c.status}</td><td>${c.next}</td><td>${c.scans}</td><td>${c.resets}</td><td>${c.daresDone}/${c.daresFailed}</td><td>${c.penaltySec/60}m</td><td>${ms(c.actualMs)}</td><td>${ms(c.adjustedMs)}</td><td>
+function ar(){if(!st)return;$("gst").textContent="Game: "+st.game;$("atab").innerHTML={live:live,logs:logs,rank:rank,manage:manage}[T]()}
+setInterval(()=>{if(!st)return;const d=Date.now()-st.at;document.querySelectorAll(".tk").forEach(e=>e.textContent=ms(Number(e.dataset.b)+(e.dataset.r==="1"?d:0)))},1000);
+function live(){const q=n=>`'${n.replace(/'/g,"\\'")}'`;
+ return`<table><tr><th>CC</th><th>Status</th><th>Next</th><th>Scans</th><th>Resets</th><th>Dare ✓/✗</th><th>Penalty</th><th>Actual</th><th>Adjusted</th><th>Actions</th></tr>`+st.ccs.map(c=>{const r=c.status==="Running"?1:0;return`<tr><td><b>${c.name}</b>${c.pending?"<br>⚠ Dare pending "+c.pending:""}</td><td>${c.status}</td><td>${c.next}</td><td>${c.scans}</td><td>${c.resets}</td><td>${c.daresDone}/${c.daresFailed}</td><td>${c.penaltySec/60}m</td><td class="tk" data-b="${c.actualMs}" data-r="${r}">${ms(c.actualMs)}</td><td class="tk" data-b="${c.adjustedMs}" data-r="${r}">${ms(c.adjustedMs)}</td><td>
  <button class="s" onclick="A('startCC',0,{cc:${q(c.name)}})">Start</button><button class="s r" onclick="A('stopCC','Stop?',{cc:${q(c.name)}})">Stop</button><button class="s g" onclick="A('resetCC','Reset to 1?',{cc:${q(c.name)}})">Reset</button><button class="s g" onclick="sp(${q(c.name)})">Set#</button><button class="s g" onclick="pen(${q(c.name)})">±Pen</button>
- ${c.pending?`<button class="s ok" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:true})">✓</button><button class="s r" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:false})">✗</button>`:""}</td></tr>`).join("")+"</table>"}
+ ${c.pending?`<button class="s ok" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:true})">✓</button><button class="s r" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:false})">✗</button>`:""}</td></tr>`}).join("")+"</table>"}
 function sp(n){const v=prompt("Naya next number (1-12):");if(v)A("setProgress",0,{cc:n,value:v})}
 function pen(n){const v=prompt("Penalty seconds (+ ya -), jaise 120 ya -120:");if(v)A("addPenalty",0,{cc:n,value:v})}
-function logs(){return"<h3>Scan logs</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Result</th><th>Action</th><th>Prog</th></tr>"+st.logs.map(r=>`<tr>${[tm(r[0]),r[1],r[2],r[3],r[4],r[5]].map(x=>"<td>"+x+"</td>").join("")}</tr>`).join("")+"</table><h3>Dare log</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Dare</th><th>By</th><th>Decision</th></tr>"+st.dares.map(r=>`<tr>${[tm(r[0]),r[1],r[2],r[3],r[4],r[5]].map(x=>"<td>"+x+"</td>").join("")}</tr>`).join("")+"</table>"}
+function logs(){const R=a=>a.map(r=>`<tr>${[tm(r[0]),r[1],r[2],r[3],r[4],r[5]].map(x=>"<td>"+x+"</td>").join("")}</tr>`).join("");
+ return"<h3>Scan logs</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Result</th><th>Action</th><th>Prog</th></tr>"+R(st.logs)+"</table><h3>Dare log</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Dare</th><th>By</th><th>Decision</th></tr>"+R(st.dares)+"</table>"}
 function rank(){return"<h3>Final Ranking (adjusted time)</h3><table><tr><th>#</th><th>CC</th><th>Actual</th><th>Penalty</th><th>Adjusted</th><th>Resets</th><th></th></tr>"+(st.ranking.map(r=>`<tr><td>${r.rank}</td><td>${r.name}</td><td>${ms(r.actualMs)}</td><td>${r.penaltySec/60}m</td><td><b>${ms(r.adjustedMs)}</b></td><td>${r.resets}</td><td>${r.qualified?"✅ Top 4":""}</td></tr>`).join("")||"<tr><td colspan=7>Abhi koi CC finish nahi hui</td></tr>")+"</table><p>Tie-break: adjusted → actual → kam resets.</p>"}
 function manage(){return`<h3>CC</h3><div class="row"><button onclick="ac()">+ Add CC</button><button class="r" onclick="rc()">− Remove CC</button><button class="g" onclick="rp('cc')">New PIN (CC)</button></div>
 <h3>Volunteer</h3><div class="row"><button onclick="av()">+ Add Volunteer</button><button class="r" onclick="rv()">− Remove</button><button class="g" onclick="as()">Assign to CC</button><button class="g" onclick="rp('vol')">New PIN (Volunteer)</button></div>
 <h3>Game Reset</h3><button class="r" onclick="rg()">🔄 Poora game reset (testing ke baad)</button>
-<h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions abhi Google Sheet ke "QR Database" tab, column D mein edit hote hain.</p>`}
+<h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions Google Sheet ke "QR Database" tab, column D mein edit hote hain.</p>`}
 function rg(){if(confirm("Saare scans, timers, progress aur penalties DELETE ho jayenge. PIN, CC, volunteer aur QR safe rahenge. Pakka reset karna hai?")&&confirm("Dobara confirm: sach mein reset karein?"))A("resetGame")}
 function ac(){const n=prompt("CC ka naam:");if(n)A("addCC",0,{name:n.trim().toUpperCase()})}
 function rc(){const n=prompt("Kaun sa CC hatana hai? (exact naam)");if(n&&confirm(n+" ko hatayein?"))A("removeCC",0,{cc:n})}
