@@ -91,7 +91,9 @@ function logs(){return"<h3>Scan logs</h3><table><tr><th>Time</th><th>CC</th><th>
 function rank(){return"<h3>Final Ranking (adjusted time)</h3><table><tr><th>#</th><th>CC</th><th>Actual</th><th>Penalty</th><th>Adjusted</th><th>Resets</th><th></th></tr>"+(st.ranking.map(r=>`<tr><td>${r.rank}</td><td>${r.name}</td><td>${ms(r.actualMs)}</td><td>${r.penaltySec/60}m</td><td><b>${ms(r.adjustedMs)}</b></td><td>${r.resets}</td><td>${r.qualified?"✅ Top 4":""}</td></tr>`).join("")||"<tr><td colspan=7>Abhi koi CC finish nahi hui</td></tr>")+"</table><p>Tie-break: adjusted → actual → kam resets.</p>"}
 function manage(){return`<h3>CC</h3><div class="row"><button onclick="ac()">+ Add CC</button><button class="r" onclick="rc()">− Remove CC</button><button class="g" onclick="rp('cc')">New PIN (CC)</button></div>
 <h3>Volunteer</h3><div class="row"><button onclick="av()">+ Add Volunteer</button><button class="r" onclick="rv()">− Remove</button><button class="g" onclick="as()">Assign to CC</button><button class="g" onclick="rp('vol')">New PIN (Volunteer)</button></div>
+<h3>Game Reset</h3><button class="r" onclick="rg()">🔄 Poora game reset (testing ke baad)</button>
 <h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions abhi Google Sheet ke "QR Database" tab, column D mein edit hote hain.</p>`}
+function rg(){if(confirm("Saare scans, timers, progress aur penalties DELETE ho jayenge. PIN, CC, volunteer aur QR safe rahenge. Pakka reset karna hai?")&&confirm("Dobara confirm: sach mein reset karein?"))A("resetGame")}
 function ac(){const n=prompt("CC ka naam:");if(n)A("addCC",0,{name:n.trim().toUpperCase()})}
 function rc(){const n=prompt("Kaun sa CC hatana hai? (exact naam)");if(n&&confirm(n+" ko hatayein?"))A("removeCC",0,{cc:n})}
 function av(){const n=prompt("Volunteer ka naam:"),c=n&&prompt("Kis CC ke liye? (exact naam)");if(n&&c)A("addVolunteer",0,{name:n,cc:c})}
