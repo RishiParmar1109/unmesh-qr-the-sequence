@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNMESH - QR: THE SEQUENCE</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b13;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+.container{max-width:650px;margin:auto;padding:25px 18px}
+.logo{text-align:center;margin:35px 0}
+.logo small{letter-spacing:5px;color:#d3a85c}
+.logo h1{font-size:38px;letter-spacing:4px;margin:12px 0}
+.logo p{color:#aaa;letter-spacing:3px}
+.panel{
+ background:#151a27;border:1px solid #30394b;
+ border-radius:15px;padding:23px;margin-top:20px;
+}
+h2{margin-top:0}
+label{display:block;color:#aaa;margin:17px 0 8px}
+input,select{
+ width:100%;padding:14px;border-radius:8px;
+ border:1px solid #46516a;background:#0d1220;
+ color:white;font-size:16px;
+}
+button{
+ width:100%;padding:14px;border:0;border-radius:8px;
+ background:#d3a85c;color:#111;font-weight:bold;
+ font-size:15px;margin-top:17px;cursor:pointer;
+}
+button.secondary{background:#30394b;color:white}
+button.danger{background:#8d3030;color:white}
+.hidden{display:none!important}
+.muted{color:#9ba4b6;font-size:13px}
+.progress{
+ display:grid;grid-template-columns:repeat(6,1fr);
+ gap:9px;margin-top:18px;
+}
+.number{
+ padding:13px 5px;text-align:center;
+ border-radius:7px;background:#252d3e;color:#9ba4b6;
+}
+.number.done{background:#315b47;color:white}
+.number.current{background:#d3a85c;color:#111;font-weight:bold}
+.status{
+ padding:14px;border-radius:9px;
+ background:#202a3a;margin-top:18px;line-height:1.5;
+}
+#reader{width:100%;margin-top:15px}
+.footer{text-align:center;color:#737e91;font-size:12px;margin:30px 0}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="logo">
+ <small>THE COLLEGE FEST EXPERIENCE</small>
+ <h1>UNMESH</h1>
+ <p>QR: THE SEQUENCE</p>
+</div>
+
+<section id="loginScreen" class="panel">
+ <h2>Participant Login</h2>
+ <p class="muted">Enter your CC details to access the game.</p>
+
+ <label>Select your CC</label>
+ <select id="ccSelect">
+  <option value="">Choose your CC</option>
+  <option>THE DARK KNIGHT</option>
+  <option>BANE</option>
+  <option>INJUSTICE</option>
+  <option>SHAZAM</option>
+  <option>BLACK ADAM</option>
+  <option>DARK SIED</option>
+  <option>TEEN TITANS</option>
+ </select>
+
+ <label>CC PIN</label>
+ <input id="pinInput" type="password" inputmode="numeric"
+ placeholder="Enter your PIN" maxlength="6">
+
+ <button onclick="login()">ENTER GAME</button>
+ <p class="muted">Demo mode: PIN is not yet verified by a secure backend.</p>
+</section>
+
+<section id="gameScreen" class="hidden">
+ <div class="panel">
+  <p class="muted">CURRENT CC</p>
+  <h2 id="ccName"></h2>
+  <div class="status" id="gameStatus">
+   Your sequence begins at 1.
+  </div>
+
+  <h3>YOUR SEQUENCE</h3>
+  <div class="progress" id="progress"></div>
+
+  <p class="muted" id="nextNumber">Next required number: 1</p>
+ </div>
+
+ <div class="panel">
+  <h2>QR Scanner</h2>
+  <p class="muted">Allow camera access to scan a QR code.</p>
+  <div id="reader"></div>
+  <button onclick="startScanner()">START CAMERA SCANNER</button>
+  <button class="secondary" onclick="stopScanner()">STOP SCANNER</button>
+
+  <label>Manual QR ID (for testing)</label>
+  <input id="manualQR" placeholder="Example: QR001">
+  <button onclick="manualScan()">TEST QR</button>
+ </div>
+
+ <button class="danger" onclick="logout()">LOG OUT</button>
+</section>
+
+<div class="footer">
+ UNMESH • QR: THE SEQUENCE • PROTOTYPE
+</div>
+</div>
+
+<script>
+const ccList=[
+ "THE DARK KNIGHT","BANE","INJUSTICE","SHAZAM",
+ "BLACK ADAM","DARK SIED","TEEN TITANS"
+];
+
+let currentCC="";
+let progress=1;
+let scanner=null;
+let scannerRunning=false;
+let lastScan="";
+
+function login(){
+ const cc=document.getElementById("ccSelect").value;
+ const pin=document.getElementById("pinInput").value;
+
+ if(!cc){alert("Please select your CC.");return;}
+ if(!/^[0-9]{4,6}$/.test(pin)){
+  alert("Enter a 4 to 6 digit demo PIN.");return;
+ }
+
+ currentCC=cc;
+ progress=Number(localStorage.getItem("demo_"+cc)||1);
+ if(progress<1||progress>12)progress=1;
+
+ document.getElementById("ccName").textContent=cc;
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("gameScreen").classList.remove("hidden");
+ renderProgress();
+}
+
+function renderProgress(){
+ const area=document.getElementById("progress");
+ area.innerHTML="";
+
+ for(let i=1;i<=12;i++){
+  const box=document.createElement("div");
+  box.className="number";
+  box.textContent=i;
+  if(i<progress)box.classList.add("done");
+  if(i===progress)box.classList.add("current");
+  area.appendChild(box);
+ }
+
+ document.getElementById("nextNumber").textContent=
+ progress<=12?"Next required number: "+progress:"Sequence completed!";
+}
+
+function showStatus(message){
+ document.getElementById("gameStatus").textContent=message;
+}
+
+function resetSequence(reason){
+ progress=1;
+ saveProgress();
+ renderProgress();
+ showStatus(reason+" Sequence reset to 1.");
+}
+
+function saveProgress(){
+ localStorage.setItem("demo_"+currentCC,String(progress));
+}
+
+function processQR(raw){
+ const id=raw.trim().toUpperCase();
+
+ if(id===lastScan)return;
+ lastScan=id;
+ setTimeout(()=>{lastScan="";},1800);
+
+ const match=id.match(/QR0*(\d+)/);
+ if(!match){
+  showStatus("Invalid QR code. Please scan a valid Unmesh QR.");
+  return;
+ }
+
+ const qrNumber=Number(match[1]);
+ if(qrNumber<1||qrNumber>50){
+  showStatus("This QR ID is not valid.");
+  return;
+ }
+
+ // DEMO MAPPING ONLY:
+ // QR001-QR012 = Number 1-12
+ // QR013-QR037 = Dare
+ // QR038-QR050 = Blank
+
+ if(qrNumber<=12){
+  const scannedNumber=qrNumber;
+
+  if(scannedNumber===progress){
+   progress++;
+   saveProgress();
+   renderProgress();
+
+   if(progress===13){
+    showStatus("Congratulations! Sequence 1 to 12 completed!");
+   }else{
+    showStatus("Correct number! Your next number is "+progress+".");
+   }
+  }else{
+   resetSequence("Wrong number scanned.");
+  }
+ }
+ else if(qrNumber<=37){
+  resetSequence("Dare QR detected. Volunteer verification is not connected yet.");
+ }
+ else{
+  resetSequence("Blank QR detected.");
+ }
+}
+
+function manualScan(){
+ const value=document.getElementById("manualQR").value;
+ if(!value.trim()){alert("Enter a QR ID.");return;}
+ processQR(value);
+ document.getElementById("manualQR").value="";
+}
+
+async function startScanner(){
+ if(scannerRunning)return;
+
+ if(!window.Html5Qrcode){
+  showStatus("Scanner library could not load. Check internet connection.");
+  return;
+ }
+
+ scanner=new Html5Qrcode("reader");
+
+ try{
+  await scanner.start(
+   {facingMode:"environment"},
+   {fps:10,qrbox:{width:230,height:230}},
+   (decodedText)=>{
+    let value=decodedText.trim();
+    try{
+     const url=new URL(value);
+     value=url.searchParams.get("id")||url.pathname.split("/").pop();
+    }catch(e){}
+    processQR(value);
+   },
+   ()=>{}
+  );
+  scannerRunning=true;
+  showStatus("Camera scanner is active. Scan a QR code.");
+ }catch(error){
+  showStatus("Camera unavailable. Use HTTPS and allow camera permission.");
+ }
+}
+
+async function stopScanner(){
+ if(scanner && scannerRunning){
+  try{
+   await scanner.stop();
+   scanner.clear();
+  }catch(e){}
+  scannerRunning=false;
+ }
+}
+
+async function logout(){
+ await stopScanner();
+ currentCC="";
+ document.getElementById("pinInput").value="";
+ document.getElementById("gameScreen").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
