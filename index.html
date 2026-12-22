@@ -9,7 +9,7 @@
 :root{--g:#f5c518;--bg:#05060b;--card:rgba(14,17,28,.88);--ln:#2a3150}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:#e9ecf5;font-family:Rajdhani,system-ui,sans-serif;font-size:17px}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 45% at 50% -5%,rgba(245,197,24,.28),transparent 70%),linear-gradient(#0a0d18,#05060b)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:url(logo.png) center/min(80vw,520px) no-repeat;opacity:.07;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--logo,none) center/min(80vw,520px) no-repeat;opacity:.07;pointer-events:none}
 .sky{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:-1;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath fill='%23090c17' d='M0 100V60h20V40h18v30h14V25h22v45h16V50h20V30h16v40h18V55h24V20h20v50h16V45h22v25h18V35h20v40h16V50h24V28h18v42h20V58h20v42z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 .w{max-width:1100px;margin:auto;padding:14px 14px 150px}
 h1,h2,h3{font-family:"Bebas Neue",sans-serif;letter-spacing:2px;font-weight:400;margin:6px 0}h3{color:var(--g);font-size:24px}
@@ -27,9 +27,23 @@ button.s{width:auto;padding:5px 9px;font-size:12px;margin:1px}.row{display:flex;
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--g)}.sc{overflow-x:auto}#reader{width:100%}
 .tabs button{width:auto;margin:2px}#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:9;box-shadow:0 0 8px var(--g)}
 #toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#000c;border:1px solid var(--g);padding:8px 16px;border-radius:20px;z-index:9}
-</style></head><body><div class="sky"></div><div id="bar"></div><div id="toast" class="hide"></div><div class="w">
 
-<div id="welcome" class="hero"><img src="logo.png" alt="" onerror="this.style.display='none'">
+.rain{position:fixed;inset:0;z-index:-1;opacity:.55;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 11px,rgba(170,190,255,.07) 11px 12px);animation:rain .45s linear infinite}@keyframes rain{to{background-position:-40px 80px}}
+.beam{position:fixed;top:-10vh;left:50%;width:90vw;height:130vh;margin-left:-45vw;z-index:-1;pointer-events:none;background:conic-gradient(from 160deg at 50% 0,transparent,rgba(245,197,24,.15) 20deg,transparent 40deg,transparent);transform-origin:50% 0;animation:sway 10s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.c,.hero>*{animation:rise .6s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}}.hero h1{animation:fl 5s infinite}@keyframes fl{0%,90%,100%{opacity:1}92%{opacity:.35}94%{opacity:1}96%{opacity:.6}}
+.bx .n{animation:glow 1.6s infinite}@keyframes glow{50%{box-shadow:0 0 30px var(--g)}}.bx .pop{animation:pop .7s}@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.shake{animation:shake .5s}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#pdare{border:2px solid #e03a3a;animation:pul 1.3s infinite}@keyframes pul{50%{box-shadow:0 0 26px #e03a3a}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:8}.f-green{animation:fg .8s}.f-red{animation:fr .8s}.f-gold{animation:fy .9s}
+@keyframes fg{30%{box-shadow:inset 0 0 130px 35px #22a35e99}}@keyframes fr{30%{box-shadow:inset 0 0 130px 35px #e03a3acc}}@keyframes fy{30%{box-shadow:inset 0 0 130px 35px #f5c518aa}}
+.cf{position:fixed;top:-14px;width:9px;height:15px;z-index:9;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(106vh) rotate(720deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stats div{background:#101528;border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center;color:#9aa4c7}.stats b{display:block;font:34px "Bebas Neue";color:var(--g)}
+.pb{height:5px;background:#1b2140;border-radius:4px;margin-top:4px;overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,#e0ac00,#ffd83d);transition:width .6s}
+.ch{padding:2px 9px;border-radius:12px;font-size:12px;background:#1d2440}.ch.Running{background:#16573a;color:#7dffb7}.ch.Finished{background:#6b5200;color:var(--g)}.ch.Paused{background:#5a3b00}.tr-p{background:rgba(224,58,58,.15);animation:pul 1.3s infinite}
+#logo{border-radius:20px}
+</style></head><body><div class="sky"></div><div class="rain"></div><div class="beam"></div><div id="fx"></div><div id="bar"></div><div id="toast" class="hide"></div><div class="w">
+
+<div id="welcome" class="hero"><img id="logo" alt="" style="display:none">
 <div class="tag">DC UNIVERSE · DETECTIVE EDITION</div><h2>WELCOME TO PRE-EVENT FOR</h2><h1>UNMESH 2K27</h1>
 <div class="sub">QR : THE SEQUENCE</div><button onclick="go()">▶ Start</button></div>
 
@@ -44,11 +58,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;borde
 <div class="m" id="pst"></div><div class="m hide" id="pmsg"></div><div id="pdare" class="m hide"></div>
 <button id="sbtn" onclick="toggleScan()">📷 Scan QR</button><div id="reader"></div></div></div>
 
-<div id="vol" class="hide"><div class="c"><h3 id="vtitle"></h3><div id="vbody" class="m">Koi pending Dare nahi.</div></div></div>
+<div id="vol" class="hide"><div class="c"><h3 id="vtitle"></h3><div id="vbody" class="m">No pending dares.</div></div></div>
 
 <div id="adm" class="hide"><div class="c"><div class="row">
-<button class="ok" onclick="A('startGame','Sab CC start karein?')">▶ Start Game</button><button class="g" onclick="A('pauseGame')">⏸ Pause</button>
-<button class="g" onclick="A('resumeGame')">⏯ Resume</button><button class="r" onclick="A('endGame','Game END karein?')">⏹ End</button>
+<button class="ok" onclick="A('startGame','Start the game for all CCs?')">▶ Start Game</button><button class="g" onclick="A('pauseGame')">⏸ Pause</button>
+<button class="g" onclick="A('resumeGame')">⏯ Resume</button><button class="r" onclick="A('endGame','End the game for all CCs?')">⏹ End</button>
 <button class="r" onclick="A('freeze','EMERGENCY FREEZE?')">🧊 Freeze</button><button class="g" onclick="A('unfreeze')">Unfreeze</button></div>
 <div id="gst" style="margin-top:6px;color:var(--g)"></div></div>
 <div class="tabs"><button onclick="tab('live')">Live</button><button class="g" onclick="tab('logs')">Logs</button><button class="g" onclick="tab('rank')">Ranking</button><button class="g" onclick="tab('manage')">Manage</button></div>
@@ -67,60 +81,65 @@ function fill(){const r=$("role").value;$("name").classList.toggle("hide",r==="a
 function go(){$("welcome").classList.add("hide");$("login").classList.remove("hide")}
 async function init(){const q=new URLSearchParams(location.search).get("id");if(q){sessionStorage.setItem("pq",q);history.replaceState(null,"",location.pathname)}
  if(S){$("welcome").classList.add("hide");enter()}else if(q)go();
- try{L=await api("lists");fill()}catch(e){$("lerr").textContent="Server se connect nahi hua: "+e.message}}
-async function doLogin(){$("lerr").textContent="";toast("Login ho raha hai…");try{const r=$("role").value;S=await api("login",{role:r,name:r==="admin"?"admin":$("name").value,pin:$("pin").value});localStorage.setItem("u",JSON.stringify(S));$("pin").value="";enter()}catch(e){$("lerr").textContent=e.message}toast("")}
-function logout(){S=null;localStorage.removeItem("u");clearInterval(poll);stopScan();["part","vol","adm","top"].forEach(i=>$(i).classList.add("hide"));$("login").classList.remove("hide")}
+ try{L=await api("lists");fill()}catch(e){$("lerr").textContent="Unable to reach the server: "+e.message}}
+async function doLogin(){$("lerr").textContent="";toast("Signing in…");try{const r=$("role").value;S=await api("login",{role:r,name:r==="admin"?"admin":$("name").value,pin:$("pin").value});localStorage.setItem("u",JSON.stringify(S));$("pin").value="";enter()}catch(e){$("lerr").textContent=e.message}toast("")}
+function logout(){S=null;window._pn=0;localStorage.removeItem("u");clearInterval(poll);stopScan();["part","vol","adm","top"].forEach(i=>$(i).classList.add("hide"));$("login").classList.remove("hide")}
 function enter(){$("login").classList.add("hide");$("top").classList.remove("hide");$("who").textContent=S.name;
  ["part","vol","adm"].forEach(i=>$(i).classList.add("hide"));clearInterval(poll);
  const f=S.role==="cc"?pm:S.role==="vol"?vm:am;$({cc:"part",vol:"vol",admin:"adm"}[S.role]).classList.remove("hide");f();poll=setInterval(f,S.role==="admin"?3000:3000)}
 
 /* participant */
-function prender(d){$("pcc").textContent=d.cc;$("bx").innerHTML=Array.from({length:12},(_,i)=>`<div class="${i+1<d.next?"d":i+1==d.next?"n":""}">${i+1}</div>`).join("");
- $("pst").textContent=d.status==="Finished"?"🏆 Aapne sequence complete kar liya!":d.status==="Running"?"Agla number dhundo: "+d.next:d.status==="Not Started"?"Game abhi shuru nahi hua. Admin ka wait karo.":d.status==="Paused"?"Game abhi paused hai.":"Game khatam ho chuka hai.";
- const p=$("pdare");if(d.pending){p.classList.remove("hide");p.innerHTML="<b>"+d.pending.dare+"</b><br>"+d.pending.instruction+"<br><br>👉 Ye volunteer ke saamne poora karo. Volunteer verify karega, tab tak scan band hai."}else p.classList.add("hide");
- $("sbtn").disabled=!!d.pending||d.status!=="Running"}
+function prender(d){const pn=window._pn,pp=window._pp;window._pn=d.next;window._pp=!!d.pending;$("pcc").textContent=d.cc;$("bx").innerHTML=Array.from({length:12},(_,i)=>`<div class="${i+1<d.next?"d":i+1==d.next?"n":""}">${i+1}</div>`).join("");
+ $("pst").textContent=d.status==="Finished"?"🏆 Sequence complete! Mission accomplished.":d.status==="Running"?"Next target: Number "+d.next:d.status==="Not Started"?"The game has not started yet. Please wait for the admin.":d.status==="Paused"?"The game is currently paused.":"The game has ended.";
+ const p=$("pdare");if(d.pending){p.classList.remove("hide");p.innerHTML="<b>"+d.pending.dare+"</b><br>"+d.pending.instruction+"<br><br>👉 Complete this in front of your volunteer. Scanning is locked until they verify it."}else p.classList.add("hide");
+ $("sbtn").disabled=!!d.pending||d.status!=="Running";
+ if(pn){if(d.status==="Finished"&&pn<13)fx("win");else if(d.next>pn){fx("green");for(let k=pn;k<d.next&&k<=12;k++)$("bx").children[k-1].classList.add("pop")}else if(d.next<pn)fx("red");else if(d.pending&&!pp)fx("gold")}}
 async function pm(){if(busy)return;try{const d=await api("me");prender(d);const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
-async function scan(qr){if(busy)return;busy=true;msg("⏳ Check ho raha hai…");try{const d=await api("scan",{qr});prender(d);msg(d.message)}catch(e){msg(e.message,1)}busy=false}
+async function scan(qr){if(busy)return;busy=true;msg("⏳ Verifying scan…");try{const d=await api("scan",{qr});prender(d);msg(d.message)}catch(e){msg(e.message,1)}busy=false}
 function msg(t,er){const m=$("pmsg");m.classList.remove("hide");m.className="m"+(er?" e":"");m.textContent=t}
 function xid(t){try{const u=new URL(t);t=u.searchParams.get("id")||u.pathname.split("/").filter(Boolean).pop()||t}catch(e){}return String(t).trim().toUpperCase()}
-async function toggleScan(){if(sc){stopScan();return}sc=new Html5Qrcode("reader");$("sbtn").textContent="⏹ Camera band karo";
- try{await sc.start({facingMode:"environment"},{fps:10,qrbox:240},t=>{stopScan();scan(xid(t))})}catch(e){msg("Camera nahi chala: "+e,1);stopScan()}}
+async function toggleScan(){if(sc){stopScan();return}sc=new Html5Qrcode("reader");$("sbtn").textContent="⏹ Stop camera";
+ try{await sc.start({facingMode:"environment"},{fps:10,qrbox:240},t=>{stopScan();scan(xid(t))})}catch(e){msg("Could not start the camera: "+e,1);stopScan()}}
 function stopScan(){if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("sbtn").textContent="📷 Scan QR"}
 
 /* volunteer */
 async function vm(){if(acting)return;try{const d=await api("vPending");$("vtitle").textContent="CC: "+d.cc;const b=$("vbody");
- if(!d.pending){b.innerHTML="Koi pending Dare nahi. Wait karo...";return}
- b.innerHTML=`<b>${d.pending.dare}</b><br>${d.pending.instruction}<br><br>Kya ${d.cc} ne ye aapke saamne poora kiya?<div class="row"><button class="ok" onclick="vf(true)">✅ Completed</button><button class="r" onclick="vf(false)">❌ Not Completed (+2 min)</button></div>`}catch(e){}}
-async function vf(ok){if(acting||!confirm(ok?"Completed confirm?":"Not Completed? 2 min penalty lagegi"))return;acting=true;$("vbody").innerHTML="⏳ Save ho raha hai…";try{await api("verify",{ok})}catch(e){alert(e.message)}acting=false;vm()}
+ if(!d.pending){b.innerHTML="No pending dares. Standing by…";return}
+ b.innerHTML=`<b>${d.pending.dare}</b><br>${d.pending.instruction}<br><br>Did ${d.cc} complete this in front of you?<div class="row"><button class="ok" onclick="vf(true)">✅ Completed</button><button class="r" onclick="vf(false)">❌ Not Completed (+2 min)</button></div>`}catch(e){}}
+async function vf(ok){if(acting||!confirm(ok?"Confirm: Completed?":"Mark as Not Completed? A 2-minute penalty will be applied."))return;acting=true;$("vbody").innerHTML="✅ Decision recorded. Syncing…";try{await api("verify",{ok})}catch(e){alert(e.message)}acting=false;vm()}
 
 /* admin */
 async function am(){if(acting)return;try{st=await api("state");st.at=Date.now();ar()}catch(e){}}
-async function A(a,c,o={}){if(acting||(c&&!confirm(c)))return;acting=true;toast("⏳ Ho raha hai…");try{const d=await api(a,o);if(d&&d.pin)prompt("Naya PIN (sirf ek baar dikhega, note kar lo):",d.pin);else if(d&&d.ccs){st=d;st.at=Date.now()}ar()}catch(e){alert(e.message)}acting=false;toast("")}
+async function A(a,c,o={}){if(acting||(c&&!confirm(c)))return;acting=true;toast("⏳ Working…");try{const d=await api(a,o);if(d&&d.pin)prompt("New PIN (shown only once – please note it down):",d.pin);else if(d&&d.ccs){st=d;st.at=Date.now()}ar()}catch(e){alert(e.message)}acting=false;toast("")}
 function tab(t){T=t;ar()}
 function ar(){if(!st)return;$("gst").textContent="Game: "+st.game;$("atab").innerHTML={live:live,logs:logs,rank:rank,manage:manage}[T]()}
 setInterval(()=>{if(!st)return;const d=Date.now()-st.at;document.querySelectorAll(".tk").forEach(e=>e.textContent=ms(Number(e.dataset.b)+(e.dataset.r==="1"?d:0)))},1000);
 function live(){const q=n=>`'${n.replace(/'/g,"\\'")}'`;
- return`<table><tr><th>CC</th><th>Status</th><th>Next</th><th>Scans</th><th>Resets</th><th>Dare ✓/✗</th><th>Penalty</th><th>Actual</th><th>Adjusted</th><th>Actions</th></tr>`+st.ccs.map(c=>{const r=c.status==="Running"?1:0;return`<tr><td><b>${c.name}</b>${c.pending?"<br>⚠ Dare pending "+c.pending:""}</td><td>${c.status}</td><td>${c.next}</td><td>${c.scans}</td><td>${c.resets}</td><td>${c.daresDone}/${c.daresFailed}</td><td>${c.penaltySec/60}m</td><td class="tk" data-b="${c.actualMs}" data-r="${r}">${ms(c.actualMs)}</td><td class="tk" data-b="${c.adjustedMs}" data-r="${r}">${ms(c.adjustedMs)}</td><td>
- <button class="s" onclick="A('startCC',0,{cc:${q(c.name)}})">Start</button><button class="s r" onclick="A('stopCC','Stop?',{cc:${q(c.name)}})">Stop</button><button class="s g" onclick="A('resetCC','Reset to 1?',{cc:${q(c.name)}})">Reset</button><button class="s g" onclick="sp(${q(c.name)})">Set#</button><button class="s g" onclick="pen(${q(c.name)})">±Pen</button>
+ const n=k=>st.ccs.filter(c=>c.status===k).length;return`<div class="stats"><div><b>${n("Running")}</b>Running</div><div><b>${n("Finished")}</b>Finished</div><div><b>${st.ccs.filter(c=>c.pending).length}</b>Pending dares</div><div><b>${st.ccs.reduce((a,c)=>a+c.scans,0)}</b>Total scans</div></div><table><tr><th>CC</th><th>Status</th><th>Next</th><th>Scans</th><th>Resets</th><th>Dare ✓/✗</th><th>Penalty</th><th>Actual</th><th>Adjusted</th><th>Actions</th></tr>`+st.ccs.map(c=>{const r=c.status==="Running"?1:0;return`<tr class="${c.pending?"tr-p":""}"><td><b>${c.name}</b>${c.pending?"<br>⚠ Dare pending "+c.pending:""}<div class="pb"><i style="width:${Math.min(100,(c.next-1)/12*100)}%"></i></div></td><td><span class="ch ${c.status.replace(" ","")}">${c.status}</span></td><td>${c.next}</td><td>${c.scans}</td><td>${c.resets}</td><td>${c.daresDone}/${c.daresFailed}</td><td>${c.penaltySec/60}m</td><td class="tk" data-b="${c.actualMs}" data-r="${r}">${ms(c.actualMs)}</td><td class="tk" data-b="${c.adjustedMs}" data-r="${r}">${ms(c.adjustedMs)}</td><td>
+ <button class="s" onclick="A('startCC',0,{cc:${q(c.name)}})">Start</button><button class="s r" onclick="A('stopCC','Stop this CC?',{cc:${q(c.name)}})">Stop</button><button class="s g" onclick="A('resetCC','Reset to 1?',{cc:${q(c.name)}})">Reset</button>${["Finished","Ended"].includes(c.status)?`<button class="s ok" onclick="A('reopenCC','Reopen this CC? The time between finishing and now will not count.',{cc:${q(c.name)}})">Reopen</button>`:`<button class="s g" onclick="sp(${q(c.name)})">Set#</button>`}<button class="s g" onclick="pen(${q(c.name)})">±Pen</button>
  ${c.pending?`<button class="s ok" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:true})">✓</button><button class="s r" onclick="A('adminVerify',0,{cc:${q(c.name)},ok:false})">✗</button>`:""}</td></tr>`}).join("")+"</table>"}
-function sp(n){const v=prompt("Naya next number (1-12):");if(v)A("setProgress",0,{cc:n,value:v})}
-function pen(n){const v=prompt("Penalty seconds (+ ya -), jaise 120 ya -120:");if(v)A("addPenalty",0,{cc:n,value:v})}
+function sp(n){const v=prompt("Set next required number (1-12):");if(v)A("setProgress",0,{cc:n,value:v})}
+function pen(n){const v=prompt("Penalty seconds (+ or −), e.g. 120 or -120:");if(v)A("addPenalty",0,{cc:n,value:v})}
 function logs(){const R=a=>a.map(r=>`<tr>${[tm(r[0]),r[1],r[2],r[3],r[4],r[5]].map(x=>"<td>"+x+"</td>").join("")}</tr>`).join("");
  return"<h3>Scan logs</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Result</th><th>Action</th><th>Prog</th></tr>"+R(st.logs)+"</table><h3>Dare log</h3><table><tr><th>Time</th><th>CC</th><th>QR</th><th>Dare</th><th>By</th><th>Decision</th></tr>"+R(st.dares)+"</table>"}
-function rank(){return"<h3>Final Ranking (adjusted time)</h3><table><tr><th>#</th><th>CC</th><th>Actual</th><th>Penalty</th><th>Adjusted</th><th>Resets</th><th></th></tr>"+(st.ranking.map(r=>`<tr><td>${r.rank}</td><td>${r.name}</td><td>${ms(r.actualMs)}</td><td>${r.penaltySec/60}m</td><td><b>${ms(r.adjustedMs)}</b></td><td>${r.resets}</td><td>${r.qualified?"✅ Top 4":""}</td></tr>`).join("")||"<tr><td colspan=7>Abhi koi CC finish nahi hui</td></tr>")+"</table><p>Tie-break: adjusted → actual → kam resets.</p>"}
+function rank(){return"<h3>Final Ranking (adjusted time)</h3><table><tr><th>#</th><th>CC</th><th>Actual</th><th>Penalty</th><th>Adjusted</th><th>Resets</th><th></th></tr>"+(st.ranking.map(r=>`<tr><td>${r.rank}</td><td>${r.name}</td><td>${ms(r.actualMs)}</td><td>${r.penaltySec/60}m</td><td><b>${ms(r.adjustedMs)}</b></td><td>${r.resets}</td><td>${r.qualified?"✅ Top 4":""}</td></tr>`).join("")||"<tr><td colspan=7>No CC has finished yet</td></tr>")+"</table><p>Tie-break: adjusted time → actual time → fewer resets.</p>"}
 function manage(){return`<h3>CC</h3><div class="row"><button onclick="ac()">+ Add CC</button><button class="r" onclick="rc()">− Remove CC</button><button class="g" onclick="rp('cc')">New PIN (CC)</button></div>
 <h3>Volunteer</h3><div class="row"><button onclick="av()">+ Add Volunteer</button><button class="r" onclick="rv()">− Remove</button><button class="g" onclick="as()">Assign to CC</button><button class="g" onclick="rp('vol')">New PIN (Volunteer)</button></div>
-<h3>Game Reset</h3><button class="r" onclick="rg()">🔄 Poora game reset (testing ke baad)</button>
-<h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions Google Sheet ke "QR Database" tab, column D mein edit hote hain.</p>`}
-function rg(){if(confirm("Saare scans, timers, progress aur penalties DELETE ho jayenge. PIN, CC, volunteer aur QR safe rahenge. Pakka reset karna hai?")&&confirm("Dobara confirm: sach mein reset karein?"))A("resetGame")}
-function ac(){const n=prompt("CC ka naam:");if(n)A("addCC",0,{name:n.trim().toUpperCase()})}
-function rc(){const n=prompt("Kaun sa CC hatana hai? (exact naam)");if(n&&confirm(n+" ko hatayein?"))A("removeCC",0,{cc:n})}
-function av(){const n=prompt("Volunteer ka naam:"),c=n&&prompt("Kis CC ke liye? (exact naam)");if(n&&c)A("addVolunteer",0,{name:n,cc:c})}
-function rv(){const n=prompt("Volunteer ka exact naam:");if(n&&confirm("Hatayein?"))A("removeVolunteer",0,{name:n})}
-function as(){const n=prompt("Volunteer ka naam:"),c=n&&prompt("Naya CC:");if(n&&c)A("assignVolunteer",0,{name:n,cc:c})}
-function rp(role){const n=prompt("Exact naam:");if(n&&confirm("Naya PIN banayein? Purana band ho jayega"))A("regenPin",0,{role,name:n})}
+<h3>Game Reset</h3><button class="r" onclick="rg()">🔄 Reset entire game (after testing)</button>
+<h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions are edited in the Google Sheet: tab “QR Database”, column D.</p>`}
+function rg(){if(confirm("All scans, timers, progress and penalties will be DELETED. PINs, CCs, volunteers and QR codes are kept. Reset the game?")&&confirm("Final confirmation: reset everything?"))A("resetGame")}
+function ac(){const n=prompt("CC name:");if(n)A("addCC",0,{name:n.trim().toUpperCase()})}
+function rc(){const n=prompt("Which CC should be removed? (exact name)");if(n&&confirm("Remove "+n+"?"))A("removeCC",0,{cc:n})}
+function av(){const n=prompt("Volunteer name:"),c=n&&prompt("For which CC? (exact name)");if(n&&c)A("addVolunteer",0,{name:n,cc:c})}
+function rv(){const n=prompt("Volunteer exact name:");if(n&&confirm("Remove this volunteer?"))A("removeVolunteer",0,{name:n})}
+function as(){const n=prompt("Volunteer name:"),c=n&&prompt("New CC:");if(n&&c)A("assignVolunteer",0,{name:n,cc:c})}
+function rp(role){const n=prompt("Exact name:");if(n&&confirm("Generate a new PIN? The old one will stop working."))A("regenPin",0,{role,name:n})}
 function printQR(){const base=location.origin+location.pathname,box=document.createElement("div"),imgs=[];
  for(let i=1;i<=50;i++){const id="QR"+String(i).padStart(3,"0");box.innerHTML="";new QRCode(box,{text:base+"?id="+id,width:256,height:256,correctLevel:QRCode.CorrectLevel.H});imgs.push([id,box.querySelector("canvas").toDataURL()])}
  const w=window.open("");w.document.write("<style>body{font-family:sans-serif}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.q{text-align:center;border:1px dashed #999;padding:6px;page-break-inside:avoid}img{width:100%}</style><div class=g>"+imgs.map(x=>`<div class=q><img src="${x[1]}"><b>${x[0]}</b></div>`).join("")+"</div>");w.document.close();setTimeout(()=>w.print(),500)}
+(function(){const c=["logo.png","logo.jpg","logo.jpeg","logo.webp","logo.PNG","logo.JPG","logo.JPEG"];(function t(i){if(i>=c.length)return;const m=new Image();m.onload=()=>{$("logo").src=c[i];$("logo").style.display="";document.documentElement.style.setProperty("--logo","url("+c[i]+")")};m.onerror=()=>t(i+1);m.src=c[i]})(0)})();
+function fx(k){const e=$("fx");e.className="";void e.offsetWidth;e.className="f-"+k;navigator.vibrate&&navigator.vibrate(k==="red"?[120,60,120]:k==="win"?[200,80,200,80,300]:60);
+ if(k==="red"){const b=$("bx");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}
+ if(k==="win")for(let i=0;i<70;i++){const p=document.createElement("i");p.className="cf";p.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()}s;background:${i%2?"#f5c518":"#fff"}`;document.body.appendChild(p);setTimeout(()=>p.remove(),3800)}}
 init();
 </script></body></html>
