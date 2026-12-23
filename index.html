@@ -69,6 +69,7 @@ button.g{background:#1b2240;color:#e9ecf5}button.r{background:#c93a34;color:#fff
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;margin:8px 0}.g4 small{display:block;color:#7b86ae;font-size:11px;letter-spacing:1px}.g4 b{font:22px "Bebas Neue"}.tms{display:flex;justify-content:space-between;background:#080b16;border-radius:8px;padding:8px;font-size:12px;color:#8f99bf}.tms b{display:block;font:24px "Bebas Neue";color:#fff;letter-spacing:1px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--g)}.sc{overflow-x:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{width:auto;margin:2px;padding:9px 16px}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:12;box-shadow:0 0 10px var(--g)}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000d;border:1px solid var(--g);padding:8px 18px;border-radius:20px;z-index:12}
+.c{backdrop-filter:none}body.lite #rain,body.lite .beam,body.lite .bat,body.lite .moon,body.lite .sky{display:none}body.lite button::after,body.lite .bx .n,body.lite .scanbtn::before,body.lite .emb{animation:none}
 </style></head><body>
 <canvas id="rain"></canvas><div class="moon"></div><div class="beam"></div><div class="sky"></div><div id="flash"></div><div id="fx"></div><div id="bar"></div><div id="toast" class="hide"></div>
 <div id="res" onclick="this.className=''"><div><div id="rI"></div><h1 id="rT"></h1><div id="rM"></div><small>TAP TO CONTINUE</small></div></div>
@@ -114,7 +115,7 @@ function fx(k){const e=$("fx");e.className="";void e.offsetWidth;e.className="f-
 function showRes(k,t,m){$("res").className="show "+k;$("rI").textContent={green:"✔",red:"✖",gold:"⚠",win:"🏆"}[k];$("rT").textContent=t;$("rM").textContent=m;fx(k);snd(k);clearTimeout(window._rt);window._rt=setTimeout(()=>$("res").className="",4500)}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement("span"),z=Math.max(r.width,r.height)*2;s.className="rp";s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600);beep(420,.05,"triangle")});
 (function(){const c=$("rain"),x=c.getContext("2d");let W,H,d;function rs(){W=c.width=innerWidth;H=c.height=innerHeight;d=Array.from({length:Math.min(260,W/4)},()=>({x:Math.random()*W,y:Math.random()*H,l:12+Math.random()*20,v:15+Math.random()*13}))}rs();addEventListener("resize",rs);
- (function f(){x.clearRect(0,0,W,H);x.strokeStyle="rgba(200,220,255,.4)";x.lineWidth=1.2;x.beginPath();d.forEach(p=>{x.moveTo(p.x,p.y);x.lineTo(p.x-p.l*.25,p.y+p.l);p.y+=p.v;p.x-=p.v*.25;if(p.y>H){p.y=-20;p.x=Math.random()*W+60}});x.stroke();requestAnimationFrame(f)})();
+ (function f(){if(window.RAINOFF||document.hidden){requestAnimationFrame(f);return}x.clearRect(0,0,W,H);x.strokeStyle="rgba(200,220,255,.4)";x.lineWidth=1.2;x.beginPath();d.forEach(p=>{x.moveTo(p.x,p.y);x.lineTo(p.x-p.l*.25,p.y+p.l);p.y+=p.v;p.x-=p.v*.25;if(p.y>H){p.y=-20;p.x=Math.random()*W+60}});x.stroke();requestAnimationFrame(f)})();
  for(let i=0;i<5;i++){const b=document.createElement("i");b.className="bat";b.style.cssText=`top:${6+i*9}vh;animation-delay:${-i*3.1}s;animation-duration:${11+i*2}s;width:${34+i*7}px`;document.body.appendChild(b)}
  (function lt(){setTimeout(()=>{$("flash").classList.remove("on");void $("flash").offsetWidth;$("flash").classList.add("on");lt()},6000+Math.random()*9000)})()})();
 (function(){const t="WELCOME TO PRE-EVENT FOR";let i=0;(function k(){$("ty").textContent=t.slice(0,i);if(i++<t.length)setTimeout(k,55)})()})();
@@ -144,18 +145,23 @@ function prender(d,fromScan){const pn=window._pn,pp=window._pp;window._pn=d.next
  $("bx").innerHTML=Array.from({length:12},(_,i)=>`<div class="${i+1<d.next?"d":i+1==d.next?"n":""}">${i+1}</div>`).join("");
  $("pst").textContent=d.status==="Finished"?"🏆 Sequence complete! Mission accomplished.":d.status==="Running"?"Mission active · Next target: Number "+d.next:d.status==="Not Started"?"Standing by · The game has not started yet. Please wait for the admin.":d.status==="Paused"?"The game is currently paused.":"The game has ended.";
  const p=$("pdare");if(d.pending){p.classList.remove("hide");p.innerHTML="🚨 <b>"+d.pending.dare+"</b><br>"+d.pending.instruction+"<br><br>👉 Complete this in front of your volunteer. Scanning is locked until they verify it."}else p.classList.add("hide");
- $("sbtn").disabled=!!d.pending||d.status!=="Running";
+ window._can=!d.pending&&d.status==="Running";$("sbtn").disabled=!window._can;
  if(pn&&d.next>pn)for(let k=pn;k<d.next&&k<=12;k++)$("bx").children[k-1].classList.add("pop");
  if(!fromScan&&pn){if(d.status==="Finished"&&pn<13)showRes("win","SEQUENCE COMPLETE","You cracked the entire sequence. Outstanding work, Detective!");else if(pp&&!d.pending)showRes("gold","DARE REVIEWED","Your volunteer has recorded the result. Your sequence has restarted from 1.");else if(d.next<pn)fx("red");else if(d.pending&&!pp)showRes("gold","DARE CHALLENGE","Complete it in front of your volunteer.")}}
-async function pm(){if(busy)return;try{const d=await api("me");prender(d);const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
-async function scan(qr){if(busy)return;busy=true;$("pst").textContent="⏳ Analyzing scan…";$("sbtn").disabled=true;
- try{const pn=window._pn,d=await api("scan",{qr});window._pn=pn;prender(d,true);const a=d.action;
+const sig=d=>JSON.stringify([d.cc,d.status,d.next,d.pending]);let sq=0,hold=null,holdT=0,idle=null;
+async function pm(){if(busy||sc)return;const k=sq;try{const d=await api("me");if(k!==sq||busy||sc)return;const g=sig(d);if(g!==window._sg){window._sg=g;prender(d)}const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
+async function scan(qr){if(busy)return;busy=true;sq++;$("pst").textContent="⏳ Analyzing scan…";$("sbtn").disabled=true;
+ try{const pn=window._pn,d=await api("scan",{qr});window._pn=pn;window._sg=sig(d);prender(d,true);const a=d.action;
   if(d.status==="Finished")showRes("win","SEQUENCE COMPLETE",d.message);else if(a==="Correct")showRes("green","TARGET SECURED",d.message);else if(a&&a.startsWith("Wrong"))showRes("red","WRONG TARGET",d.message);else if(a&&a.startsWith("Blank"))showRes("red","DEAD END",d.message);else if(a==="Dare pending")showRes("gold","DARE CHALLENGE",d.message);else if(a==="Duplicate")toast(d.message)}
- catch(e){showRes("red","SCAN FAILED",e.message)}busy=false}
+ catch(e){if(/^Please wait/.test(e.message)){toast(e.message);setTimeout(()=>toast(""),2500)}else showRes("red","SCAN FAILED",e.message)}
+ busy=false;$("sbtn").disabled=!window._can}
 function xid(t){try{const u=new URL(t);t=u.searchParams.get("id")||u.pathname.split("/").filter(Boolean).pop()||t}catch(e){}return String(t).trim().toUpperCase()}
-async function toggleScan(){if(sc){stopScan();return}sc=new Html5Qrcode("reader");$("vf").classList.remove("hide");
- try{await sc.start({facingMode:"environment"},{fps:10,qrbox:240},t=>{stopScan();scan(xid(t))})}catch(e){showRes("red","CAMERA ERROR","Could not start the camera: "+e);stopScan()}}
-function stopScan(){if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("vf").classList.add("hide")}
+function onDecode(t){const id=xid(t),n=Date.now();if(!/^QR\d{3}$/.test(id)){toast("Not an UNMESH QR code");clearTimeout(window._tt);window._tt=setTimeout(()=>toast(""),1500);return}
+ if(hold!==id||n-holdT>1500){hold=id;holdT=n;return}hold=null;stopScan();scan(id)}
+async function toggleScan(){if(sc){stopScan();return}document.body.classList.add("lite");window.RAINOFF=true;hold=null;
+ sc=new Html5Qrcode("reader",{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE],verbose:false});$("vf").classList.remove("hide");
+ try{await sc.start({facingMode:"environment"},{fps:8,qrbox:{width:200,height:200},disableFlip:true},onDecode);idle=setTimeout(()=>{if(sc){stopScan();toast("Camera closed (idle). Tap SCAN to reopen.");setTimeout(()=>toast(""),3000)}},60000)}catch(e){showRes("red","CAMERA ERROR","Could not start the camera: "+e);stopScan()}}
+function stopScan(){clearTimeout(idle);if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("vf").classList.add("hide");document.body.classList.remove("lite");window.RAINOFF=false}
 
 /* volunteer */
 async function vm(){if(acting)return;try{const d=await api("vPending");$("vtitle").textContent="🦇 Volunteer · "+d.cc;const b=$("vbody");
