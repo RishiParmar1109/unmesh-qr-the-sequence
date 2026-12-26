@@ -77,6 +77,7 @@ textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px soli
 <div id="res" onclick="this.className=''"><div><div id="rI"></div><h1 id="rT"></h1><div id="rM"></div><small>TAP TO CONTINUE</small></div></div>
 <div id="acc"><div><i>🦇</i>ACCESS GRANTED</div></div>
 <div class="w">
+<div id="ver" class="hide" style="background:#c93a34;color:#fff;padding:10px 14px;border-radius:10px;margin:8px 0;font-weight:700"></div>
 <div id="welcome" class="view hero"><div class="orb"><i class="ring"></i><i class="ring r2"></i><img id="logo" alt="" style="display:none"></div>
 <div class="tag">DC UNIVERSE · DETECTIVE EDITION</div><h2 id="ty"></h2><h1 class="gl" data-t="UNMESH 2K27">UNMESH 2K27</h1><div class="sub">QR : THE SEQUENCE</div>
 <button class="big" onclick="go()">▶ Start</button><div class="hint">GOTHAM NEEDS YOU, DETECTIVE</div></div>
@@ -95,7 +96,7 @@ textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px soli
 
 <div id="vol" class="view hide"><div class="c hud"><h3 id="vtitle"></h3><div id="vbody" class="m">No pending dares.</div></div></div>
 
-<div id="adm" class="view hide"><div class="c"><div class="row">
+<div id="adm" class="view hide"><div id="vb" class="c hide" style="border-color:#e03a3a;color:#ff8a82">⚠ <b>The server code is OUT OF DATE.</b> In Apps Script: paste the latest Code.gs, then Deploy → Manage deployments → ✏ → Version: <b>New version</b> → Deploy. Until then, new features (Dares, Alerts) will not work.</div><div class="c"><div class="row">
 <button class="ok" onclick="A('startGame','Start the game for all CCs?')">▶ Start Game</button><button class="g" onclick="A('pauseGame')">⏸ Pause</button><button class="g" onclick="A('resumeGame')">⏯ Resume</button>
 <button class="r" onclick="A('endGame','End the game for all CCs?')">⏹ End</button><button class="r" onclick="A('freeze','EMERGENCY FREEZE?')">🧊 Freeze</button><button class="g" onclick="A('unfreeze')">Unfreeze</button></div>
 <div style="margin-top:6px;color:var(--g);letter-spacing:2px"><span id="gst"></span> · <span id="clk"></span></div></div>
@@ -103,8 +104,8 @@ textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px soli
 <div class="sc" id="atab" style="margin-top:10px"></div></div>
 </div>
 <script>
-const API="https://script.google.com/macros/s/AKfycbx22yKLrake1HaZ8xYkOJXEKj0Vn1rG_Vzgcl5_SBU6IM2fDCI2gg3EDbqZMAa2fwKHKw/exec";
-const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,acting=false,st=null,T="live",poll=null,pend=0,R="cc",pv={},vpp=false,mute=localStorage.m==="1";
+const FV="2026.12.27-b";const API="https://script.google.com/macros/s/AKfycbx22yKLrake1HaZ8xYkOJXEKj0Vn1rG_Vzgcl5_SBU6IM2fDCI2gg3EDbqZMAa2fwKHKw/exec";
+const EXPECT="v6";const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,acting=false,st=null,T="live",poll=null,pend=0,R="cc",pv={},vpp=false,mute=localStorage.m==="1";
 const CCX={"THE DARK KNIGHT":["🦇","#f5c518"],"BANE":["💀","#e0443e"],"INJUSTICE":["⚖️","#4da3ff"],"SHAZAM":["⚡","#ffe14a"],"BLACK ADAM":["🔱","#b48cff"],"DARK SIED":["🌑","#33e0b0"],"TEEN TITANS":["🤖","#ff5fa6"]};const ex=n=>CCX[n]||["🛡️","#f5c518"];
 /* effects */
 let AC;function beep(f,d=.12,t="sine"){if(mute)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
@@ -125,7 +126,7 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");i
 function ld(on){pend+=on?1:-1;$("bar").style.width=pend>0?"85%":"100%";$("bar").style.transition=pend>0?"width 2.5s":"width .2s";if(pend<=0){pend=0;setTimeout(()=>{if(!pend)$("bar").style.width="0"},250)}}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.toggle("hide",!t)}
 async function api(action,o={}){ld(1);try{let r;try{r=await fetch(API,{method:"POST",body:JSON.stringify({action,token:S&&S.token,...o})})}catch(e){rep("NETWORK",action+": "+e.message);throw new Error("Network problem. Please check your internet connection.")}const j=await r.json();
- if(!j.ok){if(/Session/.test(j.error)&&S)logout();throw new Error(j.error)}return j.data}finally{ld(0)}}
+ if(!j.ok){if(/Session/.test(j.error)&&S){logout();$("lerr").textContent=j.error}throw new Error(j.error)}return j.data}finally{ld(0)}}
 let _rt=0;function rep(kind,detail){if(!S||S.role==="admin"||Date.now()-_rt<15000)return;_rt=Date.now();try{fetch(API,{method:"POST",keepalive:true,body:JSON.stringify({action:"report",token:S.token,kind,detail:String(detail).slice(0,200)})})}catch(e){}}
 addEventListener("error",e=>rep("JS_ERROR",e.message+" @"+(e.lineno||"")));addEventListener("unhandledrejection",e=>rep("PROMISE",e.reason&&e.reason.message||e.reason));
 const ms=x=>{x=Math.floor(x/1000);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0")};
@@ -135,7 +136,7 @@ function fill(){$("name").classList.toggle("hide",R==="admin");$("name").innerHT
 function go(){$("welcome").classList.add("hide");$("login").classList.remove("hide");api("lists").then(x=>{L=x;fill()}).catch(()=>{})}
 async function init(){const q=new URLSearchParams(location.search).get("id");if(q){sessionStorage.setItem("pq",q);history.replaceState(null,"",location.pathname)}
  if(S){$("welcome").classList.add("hide");enter()}else if(q)go();
- try{L=await api("lists");fill()}catch(e){$("lerr").textContent="Unable to reach the server: "+e.message}}
+ try{L=await api("lists");fill();if(L.v!==EXPECT){$("ver").classList.remove("hide");$("ver").textContent="⚠ Server code is outdated (found "+(L.v||"old")+", need "+EXPECT+"). Admin: redeploy Code.gs as a NEW version."}}catch(e){$("lerr").textContent="Unable to reach the server: "+e.message}}
 async function doLogin(){$("lerr").textContent="";toast("Authenticating…");try{S=await api("login",{role:R,name:R==="admin"?"admin":$("name").value,pin:$("pin").value});localStorage.setItem("u",JSON.stringify(S));$("pin").value="";$("acc").className="";void $("acc").offsetWidth;$("acc").className="on";snd("green");enter()}catch(e){$("lerr").textContent=e.message;fx("red")}toast("")}
 function logout(){S=null;window._pn=0;document.documentElement.style.setProperty("--g","#f5c518");localStorage.removeItem("u");clearInterval(poll);stopScan();["part","vol","adm","top"].forEach(i=>$(i).classList.add("hide"));$("login").classList.remove("hide")}
 function enter(){$("login").classList.add("hide");$("top").classList.remove("hide");$("who").textContent=S.name;$("mt").textContent=mute?"🔇":"🔊";
@@ -152,17 +153,17 @@ function prender(d,fromScan){const pn=window._pn,pp=window._pp;window._pn=d.next
  window._can=!d.pending&&d.status==="Running";$("sbtn").disabled=!window._can;
  if(pn&&d.next>pn)for(let k=pn;k<d.next&&k<=12;k++)$("bx").children[k-1].classList.add("pop");
  if(!fromScan&&pn){if(d.status==="Finished"&&pn<13)showRes("win","SEQUENCE COMPLETE","You cracked the entire sequence. Outstanding work, Detective!");else if(pp&&!d.pending)showRes("gold","DARE REVIEWED","Your volunteer has recorded the result. Your sequence has restarted from 1.");else if(d.next<pn)fx("red");else if(d.pending&&!pp)showRes("gold","DARE CHALLENGE","Complete it in front of your volunteer.")}}
-const sig=d=>JSON.stringify([d.cc,d.status,d.next,d.pending]);let sq=0,hold=null,holdT=0,idle=null;
+const sig=d=>JSON.stringify([d.cc,d.status,d.next,d.pending]);let sq=0,hold=null,holdT=0,idle=null,locked=false,lastQ="",lastT=0;
 async function pm(){if(busy||sc)return;const k=sq;try{const d=await api("me");if(k!==sq||busy||sc)return;const g=sig(d);if(g!==window._sg){window._sg=g;prender(d)}const q=sessionStorage.getItem("pq");if(q){sessionStorage.removeItem("pq");scan(q)}}catch(e){}}
-async function scan(qr){if(busy)return;busy=true;sq++;$("pst").textContent="⏳ Analyzing scan…";$("sbtn").disabled=true;
+async function scan(qr){if(busy||(qr===lastQ&&Date.now()-lastT<8000))return;lastQ=qr;lastT=Date.now();busy=true;sq++;$("pst").textContent="⏳ Analyzing scan…";$("sbtn").disabled=true;
  try{const pn=window._pn,d=await api("scan",{qr});window._pn=pn;window._sg=sig(d);prender(d,true);const a=d.action;
   if(d.status==="Finished")showRes("win","SEQUENCE COMPLETE",d.message);else if(a==="Correct")showRes("green","TARGET SECURED",d.message);else if(a&&a.startsWith("Wrong"))showRes("red","WRONG TARGET",d.message);else if(a&&a.startsWith("Blank"))showRes("red","DEAD END",d.message);else if(a==="Dare pending")showRes("gold","DARE CHALLENGE",d.message);else if(a==="Duplicate")toast(d.message)}
  catch(e){if(/^Please wait/.test(e.message)){toast(e.message);setTimeout(()=>toast(""),2500)}else showRes("red","SCAN FAILED",e.message)}
  busy=false;$("sbtn").disabled=!window._can}
 function xid(t){try{const u=new URL(t);t=u.searchParams.get("id")||u.pathname.split("/").filter(Boolean).pop()||t}catch(e){}return String(t).trim().toUpperCase()}
-function onDecode(t){const id=xid(t),n=Date.now();if(!/^QR\d{3}$/.test(id)){toast("Not an UNMESH QR code");clearTimeout(window._tt);window._tt=setTimeout(()=>toast(""),1500);return}
- if(hold!==id||n-holdT>1500){hold=id;holdT=n;return}hold=null;stopScan();scan(id)}
-async function toggleScan(){if(sc){stopScan();return}document.body.classList.add("lite");window.RAINOFF=true;hold=null;
+function onDecode(t){if(!sc||locked)return;const id=xid(t),n=Date.now();if(!/^QR\d{3}$/.test(id)){toast("Not an UNMESH QR code");clearTimeout(window._tt);window._tt=setTimeout(()=>toast(""),1500);return}
+ if(hold!==id||n-holdT>1500){hold=id;holdT=n;return}locked=true;hold=null;stopScan();scan(id)}
+async function toggleScan(){if(sc){stopScan();return}document.body.classList.add("lite");window.RAINOFF=true;hold=null;locked=false;
  sc=new Html5Qrcode("reader",{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE],verbose:false});$("vf").classList.remove("hide");
  try{await sc.start({facingMode:"environment"},{fps:8,qrbox:{width:200,height:200},disableFlip:true},onDecode);idle=setTimeout(()=>{if(sc){stopScan();toast("Camera closed (idle). Tap SCAN to reopen.");setTimeout(()=>toast(""),3000)}},60000)}catch(e){rep("CAMERA",e);showRes("red","CAMERA ERROR","Could not start the camera: "+e);stopScan()}}
 function stopScan(){clearTimeout(idle);if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("vf").classList.add("hide");document.body.classList.remove("lite");window.RAINOFF=false}
@@ -180,7 +181,7 @@ async function am(){if(acting)return;try{st=await api("state");st.at=Date.now();
 async function A(a,c,o={}){if(acting||(c&&!confirm(c)))return;acting=true;toast("⏳ Working…");try{const d=await api(a,o);if(d&&d.ccs){st=d;st.at=Date.now()}ar();if(d&&d.pin)pinBox(d.pin);if(["addCC","removeCC","addVolunteer","removeVolunteer","assignVolunteer","renameCC","renameVolunteer"].includes(a))api("lists").then(x=>{L=x;fill()}).catch(()=>{})}catch(e){alert(e.message)}acting=false;toast("")}
 function pinBox(p){showRes("gold","NEW PIN","");clearTimeout(window._rt);$("rI").textContent="🔑";$("rM").innerHTML=`<span style="font:64px 'Bebas Neue';letter-spacing:10px;color:#fff">${p}</span><br>Shown only once. Note it down now, then tap to close.`}
 function tab(t){T=t;window._fm=1;ar();if(t==="dares")loadDares()}
-let msig="";function ar(){if(!st)return;if(T==="manage"){const f=document.activeElement;if(f&&/INPUT|SELECT/.test(f.tagName)&&f.closest("#atab"))return;const sg=JSON.stringify([st.ccs.map(c=>[c.name,c.status]),st.volunteers]);if(sg===msig&&!window._fm)return;msig=sg;window._fm=0}if(T==="dares"){if(!window._fm)return;window._fm=0}bd();$("gst").textContent="GAME: "+st.game.toUpperCase();$("atab").innerHTML={live:live,logs:logs,rank:rank,manage:manage,alerts:alertsTab,dares:daresTab}[T]()}
+let msig="";function ar(){if(!st)return;if(T==="manage"){const f=document.activeElement;if(f&&/INPUT|SELECT/.test(f.tagName)&&f.closest("#atab"))return;const sg=JSON.stringify([st.ccs.map(c=>[c.name,c.status]),st.volunteers]);if(sg===msig&&!window._fm)return;msig=sg;window._fm=0}if(T==="dares"){if(!window._fm)return;window._fm=0}$("vb").classList.toggle("hide",st.v===FV);bd();$("gst").textContent="GAME: "+st.game.toUpperCase();$("atab").innerHTML={live:live,logs:logs,rank:rank,manage:manage,alerts:alertsTab,dares:daresTab}[T]()}
 setInterval(()=>{if($("clk"))$("clk").textContent=new Date().toLocaleTimeString();if(!st)return;const d=Date.now()-st.at;document.querySelectorAll(".tk").forEach(e=>e.textContent=ms(Number(e.dataset.b)+(e.dataset.r==="1"?d:0)))},1000);
 function live(){const q=n=>`'${n.replace(/'/g,"\\'")}'`,n=k=>st.ccs.filter(c=>c.status===k).length,N=st.ccs.length;
  const SS=[["Running",n("Running")],["Finished",n("Finished")],["Pending dares",st.ccs.filter(c=>c.pending).length],["Total scans",st.ccs.reduce((a,c)=>a+c.scans,0)],["CCs online",st.ccs.filter(c=>c.online).length+"/"+N],["CCs logged in",st.ccs.filter(c=>c.loggedAt).length+"/"+N],["Open alerts",(st.alerts||[]).length]];
@@ -208,7 +209,7 @@ function manage(){const cc=st.ccs,vs=st.volunteers||[],opts=cc.map(c=>`<option v
 <table><tr><th>Volunteer</th><th>Assigned CC</th><th>Verified</th><th></th></tr>${vs.map(v=>`<tr><td><b>${esc(v.name)}</b></td><td><select data-n="${esc(v.name)}" onchange="as(this.dataset.n,this.value)" style="margin:0;padding:6px">${cc.map(c=>`<option value="${esc(c.name)}" ${c.name===v.cc?"selected":""}>${esc(c.name)}</option>`).join("")}</select></td><td>${v.verified}</td><td>${bt("vol",v.name,"rv")}</td></tr>`).join("")}</table></div>
 <div class="c hud"><h3>Admin account</h3><div class="row"><input id="an" placeholder="Display name (now: ${esc(st.adminName||"Admin")})"><input id="ap" placeholder="New admin PIN (optional)" inputmode="numeric"><input id="ac" type="password" placeholder="Current admin PIN (required)"><button style="flex:0 0 auto;width:auto" onclick="sad()">Save</button></div></div>
 <div class="c"><h3>Game Reset</h3><button class="r" onclick="rg()">🔄 Reset entire game (after testing)</button>
-<h3>QR codes</h3><div class="row"><button class="r" onclick="shuf()">🔀 Shuffle QR mapping</button><button onclick="qrPdf()">📄 Download QR PDF (1 per page)</button></div><p>Shuffle first (only before printing), then download the PDF. Dares are edited in the Dares tab.</p></div>`}
+<h3>QR codes</h3><div class="row"><button class="r" onclick="shuf()">🔀 Shuffle QR mapping</button><button onclick="qrPdf()">📄 Download QR PDF (1 per page)</button><button class="g" onclick="qrMap()">📋 QR placement map (admin only)</button></div><p>Shuffle first (only before printing), then download the PDF. Dares are edited in the Dares tab.</p></div>`}
 function rg(){if(confirm("All scans, timers, progress and penalties will be DELETED. PINs, CCs, volunteers and QR codes are kept. Reset the game?")&&confirm("Final confirmation: reset everything?"))A("resetGame")}
 function ac(){const n=$("ncc").value.trim().toUpperCase();if(n)A("addCC",0,{name:n,pin:$("ncp").value.trim()});else alert("Enter a CC name")}
 function rc(n){if(confirm("Remove "+n+"? Its login and its volunteers will also be removed."))A("removeCC",0,{cc:n})}
@@ -223,9 +224,10 @@ function csv(){const H=["Rank","CC","Actual","Penalty (min)","Adjusted","Resets"
 const AL={RAPID_SCAN:"Rapid scan",DUPLICATE_SCAN:"Duplicate scan",SCAN_BURST:"Scan burst",INVALID_QR:"Invalid QR",LOCKOUT:"Login lockout",WRONG_PIN:"Wrong PIN attempts",CLIENT_JS_ERROR:"App error on phone",CLIENT_PROMISE:"App error on phone",CLIENT_NETWORK:"Phone network issue",CLIENT_CAMERA:"Camera problem"};
 function bd(){const n=(st.alerts||[]).length,b=$("altab");b.textContent="Alerts"+(n?" ("+n+")":"");b.className=n?"r":"g";if(n>(window._na||0))snd("red");window._na=n}
 function alertsTab(){const a=st.alerts||[];return`<div class="c"><h3>Glitch Monitor · ${a.length} open</h3>`+(a.length?`<button class="ok" onclick="A('resolveAllAlerts')">✔ Resolve all</button><table><tr><th>Time</th><th>Who</th><th>Issue</th><th>Details</th><th></th></tr>${a.map(x=>`<tr><td>${tm(x.t)}</td><td>${esc(x.who)}</td><td><b>${AL[x.type]||x.type}</b></td><td>${esc(x.detail)}</td><td><button class="s ok" onclick="A('resolveAlert',0,{id:'${x.id}'})">Resolve</button></td></tr>`).join("")}</table>`:"<p>✅ No open alerts. Everything looks healthy.</p>")+"</div>"}
-async function loadDares(){try{window._dares=(await api("getDares")).dares;window._fm=1;ar()}catch(e){alert(e.message)}}
-function daresTab(){const d=window._dares;if(!d)return'<div class="c">Loading…</div>';return`<div class="c"><h3>Dares (25)</h3><p>Each Dare number is linked to its QR automatically. Keep every dare doable in 1–2 minutes in front of the volunteer.</p>${d.map(x=>`<label>Dare ${x.n}</label><textarea id="dr${x.n}" rows="2">${esc(x.text)}</textarea>`).join("")}<button onclick="saveDares()">💾 Save all dares</button></div>`}
+async function loadDares(){window._de=0;try{window._dares=(await api("getDares")).dares;window._fm=1;ar()}catch(e){window._de=e.message;window._fm=1;ar()}}
+function daresTab(){const d=window._dares;if(!d)return window._de?'<div class="c"><h3>Could not load dares</h3><p class="e">'+esc(window._de)+'</p><p>If it says “Unknown action”, the server code is outdated: redeploy Code.gs as a NEW version.</p><button onclick="loadDares()">Retry</button></div>':'<div class="c">Loading…</div>';return`<div class="c"><h3>Dares (25)</h3><p>Each Dare number is linked to its QR automatically. Keep every dare doable in 1–2 minutes in front of the volunteer.</p>${d.map(x=>`<label>Dare ${x.n}</label><textarea id="dr${x.n}" rows="2">${esc(x.text)}</textarea>`).join("")}<button onclick="saveDares()">💾 Save all dares</button></div>`}
 async function saveDares(){const items=Array.from({length:25},(_,k)=>({n:k+1,text:$("dr"+(k+1)).value.trim()}));if(items.some(x=>!x.text)&&!confirm("Some dares are empty. Save anyway?"))return;acting=true;toast("Saving…");try{await api("setDares",{items});window._dares=items;toast("✔ Dares saved");setTimeout(()=>toast(""),1800)}catch(e){alert(e.message);toast("")}acting=false}
+async function qrMap(){try{const m=(await api("qrMap")).map,t=[["PDF page","QR ID","Type","Result"],...m].map(r=>r.map(x=>'"'+x+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="UNMESH-QR-map-ADMIN-ONLY.csv";a.click()}catch(e){alert(e.message)}}
 function shuf(){if(confirm("This randomly re-assigns which QR is a Number, Dare or Blank. Do it ONLY before printing. Any QR printed earlier will stop matching. Continue?")&&confirm("Final confirmation: shuffle the QR mapping?"))A("shuffleQR")}
 async function qrPdf(){if(!window.jspdf)return alert("PDF library not loaded. Check your internet and retry.");
  const ls=$("logo").style.display!=="none"?$("logo").src:null,img=ls?await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=ls}):null;
@@ -234,7 +236,7 @@ async function qrPdf(){if(!window.jspdf)return alert("PDF library not loaded. Ch
   const c=document.createElement("canvas");c.width=c.height=1200;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1200,1200);x.imageSmoothingEnabled=false;x.drawImage(box.querySelector("canvas"),0,0,1200,1200);
   if(img){const R=150;x.imageSmoothingEnabled=true;x.fillStyle="#fff";x.beginPath();x.arc(600,600,R+20,0,7);x.fill();x.save();x.beginPath();x.arc(600,600,R,0,7);x.clip();const k=Math.max(2*R/img.width,2*R/img.height);x.drawImage(img,600-img.width*k/2,600-img.height*k/2,img.width*k,img.height*k);x.restore();x.strokeStyle="#111";x.lineWidth=8;x.beginPath();x.arc(600,600,R+2,0,7);x.stroke()}
   if(i>1)doc.addPage();doc.setFont("helvetica","bold");doc.setFontSize(30);doc.text("UNMESH 2K27",105,28,{align:"center"});doc.setFont("helvetica","normal");doc.setFontSize(14);doc.text("QR : THE SEQUENCE",105,37,{align:"center"});
-  doc.addImage(c.toDataURL("image/jpeg",.92),"JPEG",15,50,180,180);doc.setFont("helvetica","bold");doc.setFontSize(26);doc.text(id,105,250,{align:"center"});doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text("Scan with the UNMESH game scanner",105,262,{align:"center"});
+  doc.addImage(c.toDataURL("image/jpeg",.92),"JPEG",15,50,180,180);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text("Scan with the UNMESH game scanner",105,262,{align:"center"});
   await new Promise(r=>setTimeout(r,0))}
  doc.save("UNMESH-QR-codes.pdf");acting=false;toast("✔ PDF ready");setTimeout(()=>toast(""),2500)}
 init();
