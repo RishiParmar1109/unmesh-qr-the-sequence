@@ -105,7 +105,7 @@ textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px soli
 </div>
 <script>
 const FV="2026.12.27-b";const API="https://script.google.com/macros/s/AKfycbx22yKLrake1HaZ8xYkOJXEKj0Vn1rG_Vzgcl5_SBU6IM2fDCI2gg3EDbqZMAa2fwKHKw/exec";
-const EXPECT="v6";const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,acting=false,st=null,T="live",poll=null,pend=0,R="cc",pv={},vpp=false,mute=localStorage.m==="1";
+const EXPECT=FV;const $=i=>document.getElementById(i);let S=JSON.parse(localStorage.getItem("u")||"null"),L={ccs:[],volunteers:[]},sc=null,busy=false,acting=false,st=null,T="live",poll=null,pend=0,R="cc",pv={},vpp=false,mute=localStorage.m==="1";
 const CCX={"THE DARK KNIGHT":["🦇","#f5c518"],"BANE":["💀","#e0443e"],"INJUSTICE":["⚖️","#4da3ff"],"SHAZAM":["⚡","#ffe14a"],"BLACK ADAM":["🔱","#b48cff"],"DARK SIED":["🌑","#33e0b0"],"TEEN TITANS":["🤖","#ff5fa6"]};const ex=n=>CCX[n]||["🛡️","#f5c518"];
 /* effects */
 let AC;function beep(f,d=.12,t="sine"){if(mute)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
