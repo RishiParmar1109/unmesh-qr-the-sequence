@@ -5,6 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--g:#f5c518;--bg:#05060b;--card:rgba(12,15,26,.86);--ln:#2a3150}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;background:var(--bg);color:#e9ecf5;font-family:Rajdhani,system-ui,sans-serif;font-size:17px;overflow-x:hidden}
@@ -70,6 +71,7 @@ button.g{background:#1b2240;color:#e9ecf5}button.r{background:#c93a34;color:#fff
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--g)}.sc{overflow-x:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{width:auto;margin:2px;padding:9px 16px}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:12;box-shadow:0 0 10px var(--g)}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000d;border:1px solid var(--g);padding:8px 18px;border-radius:20px;z-index:12}
 .c{backdrop-filter:none}body.lite #rain,body.lite .beam,body.lite .bat,body.lite .moon,body.lite .sky{display:none}body.lite button::after,body.lite .bx .n,body.lite .scanbtn::before,body.lite .emb{animation:none}
+textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);background:#0a0d19;color:#fff;margin:4px 0 8px}label{color:var(--g);letter-spacing:2px;font-size:13px}
 </style></head><body>
 <canvas id="rain"></canvas><div class="moon"></div><div class="beam"></div><div class="sky"></div><div id="flash"></div><div id="fx"></div><div id="bar"></div><div id="toast" class="hide"></div>
 <div id="res" onclick="this.className=''"><div><div id="rI"></div><h1 id="rT"></h1><div id="rM"></div><small>TAP TO CONTINUE</small></div></div>
@@ -97,7 +99,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;borde
 <button class="ok" onclick="A('startGame','Start the game for all CCs?')">▶ Start Game</button><button class="g" onclick="A('pauseGame')">⏸ Pause</button><button class="g" onclick="A('resumeGame')">⏯ Resume</button>
 <button class="r" onclick="A('endGame','End the game for all CCs?')">⏹ End</button><button class="r" onclick="A('freeze','EMERGENCY FREEZE?')">🧊 Freeze</button><button class="g" onclick="A('unfreeze')">Unfreeze</button></div>
 <div style="margin-top:6px;color:var(--g);letter-spacing:2px"><span id="gst"></span> · <span id="clk"></span></div></div>
-<div class="tabs"><button onclick="tab('live')">Live</button><button class="g" onclick="tab('logs')">Logs</button><button class="g" onclick="tab('rank')">Ranking</button><button class="g" onclick="tab('manage')">Manage</button></div>
+<div class="tabs"><button onclick="tab('live')">Live</button><button class="g" onclick="tab('logs')">Logs</button><button class="g" onclick="tab('rank')">Ranking</button><button class="g" onclick="tab('manage')">Manage</button><button class="g" onclick="tab('dares')">Dares</button><button class="g" id="altab" onclick="tab('alerts')">Alerts</button></div>
 <div class="sc" id="atab" style="margin-top:10px"></div></div>
 </div>
 <script>
@@ -122,8 +124,10 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");i
 (function(){const c=["logo.png","logo.jpg","logo.jpeg","logo.webp","logo.PNG","logo.JPG","logo.JPEG"];(function t(i){if(i>=c.length)return;const m=new Image();m.onload=()=>{$("logo").src=c[i];$("logo").style.display="";document.documentElement.style.setProperty("--logo","url("+c[i]+")")};m.onerror=()=>t(i+1);m.src=c[i]})(0)})();
 function ld(on){pend+=on?1:-1;$("bar").style.width=pend>0?"85%":"100%";$("bar").style.transition=pend>0?"width 2.5s":"width .2s";if(pend<=0){pend=0;setTimeout(()=>{if(!pend)$("bar").style.width="0"},250)}}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.toggle("hide",!t)}
-async function api(action,o={}){ld(1);try{const r=await fetch(API,{method:"POST",body:JSON.stringify({action,token:S&&S.token,...o})});const j=await r.json();
+async function api(action,o={}){ld(1);try{let r;try{r=await fetch(API,{method:"POST",body:JSON.stringify({action,token:S&&S.token,...o})})}catch(e){rep("NETWORK",action+": "+e.message);throw new Error("Network problem. Please check your internet connection.")}const j=await r.json();
  if(!j.ok){if(/Session/.test(j.error)&&S)logout();throw new Error(j.error)}return j.data}finally{ld(0)}}
+let _rt=0;function rep(kind,detail){if(!S||S.role==="admin"||Date.now()-_rt<15000)return;_rt=Date.now();try{fetch(API,{method:"POST",keepalive:true,body:JSON.stringify({action:"report",token:S.token,kind,detail:String(detail).slice(0,200)})})}catch(e){}}
+addEventListener("error",e=>rep("JS_ERROR",e.message+" @"+(e.lineno||"")));addEventListener("unhandledrejection",e=>rep("PROMISE",e.reason&&e.reason.message||e.reason));
 const ms=x=>{x=Math.floor(x/1000);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0")};
 const tm=x=>x?new Date(x).toLocaleTimeString():"";
 function rl(r,b){R=r;document.querySelectorAll(".rc button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fill()}
@@ -137,7 +141,7 @@ function logout(){S=null;window._pn=0;document.documentElement.style.setProperty
 function enter(){$("login").classList.add("hide");$("top").classList.remove("hide");$("who").textContent=S.name;$("mt").textContent=mute?"🔇":"🔊";
  if(S.role==="cc")document.documentElement.style.setProperty("--g",ex(S.name)[1]);
  ["part","vol","adm"].forEach(i=>$(i).classList.add("hide"));clearInterval(poll);
- const f=S.role==="cc"?pm:S.role==="vol"?vm:am;$({cc:"part",vol:"vol",admin:"adm"}[S.role]).classList.remove("hide");f();poll=setInterval(f,3000)}
+ const f=S.role==="cc"?pm:S.role==="vol"?vm:am;$({cc:"part",vol:"vol",admin:"adm"}[S.role]).classList.remove("hide");f();poll=setInterval(()=>{if(!document.hidden)f()},S.role==="cc"?6000:4000)}
 
 /* participant */
 function prender(d,fromScan){const pn=window._pn,pp=window._pp;window._pn=d.next;window._pp=!!d.pending;const e=ex(d.cc);
@@ -160,7 +164,7 @@ function onDecode(t){const id=xid(t),n=Date.now();if(!/^QR\d{3}$/.test(id)){toas
  if(hold!==id||n-holdT>1500){hold=id;holdT=n;return}hold=null;stopScan();scan(id)}
 async function toggleScan(){if(sc){stopScan();return}document.body.classList.add("lite");window.RAINOFF=true;hold=null;
  sc=new Html5Qrcode("reader",{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE],verbose:false});$("vf").classList.remove("hide");
- try{await sc.start({facingMode:"environment"},{fps:8,qrbox:{width:200,height:200},disableFlip:true},onDecode);idle=setTimeout(()=>{if(sc){stopScan();toast("Camera closed (idle). Tap SCAN to reopen.");setTimeout(()=>toast(""),3000)}},60000)}catch(e){showRes("red","CAMERA ERROR","Could not start the camera: "+e);stopScan()}}
+ try{await sc.start({facingMode:"environment"},{fps:8,qrbox:{width:200,height:200},disableFlip:true},onDecode);idle=setTimeout(()=>{if(sc){stopScan();toast("Camera closed (idle). Tap SCAN to reopen.");setTimeout(()=>toast(""),3000)}},60000)}catch(e){rep("CAMERA",e);showRes("red","CAMERA ERROR","Could not start the camera: "+e);stopScan()}}
 function stopScan(){clearTimeout(idle);if(sc){const s=sc;sc=null;s.stop().then(()=>s.clear()).catch(()=>{})}$("vf").classList.add("hide");document.body.classList.remove("lite");window.RAINOFF=false}
 
 /* volunteer */
@@ -175,11 +179,11 @@ async function vf(ok){if(acting||!confirm(ok?"Confirm: Completed?":"Mark as Not 
 async function am(){if(acting)return;try{st=await api("state");st.at=Date.now();ar()}catch(e){}}
 async function A(a,c,o={}){if(acting||(c&&!confirm(c)))return;acting=true;toast("⏳ Working…");try{const d=await api(a,o);if(d&&d.ccs){st=d;st.at=Date.now()}ar();if(d&&d.pin)pinBox(d.pin);if(["addCC","removeCC","addVolunteer","removeVolunteer","assignVolunteer","renameCC","renameVolunteer"].includes(a))api("lists").then(x=>{L=x;fill()}).catch(()=>{})}catch(e){alert(e.message)}acting=false;toast("")}
 function pinBox(p){showRes("gold","NEW PIN","");clearTimeout(window._rt);$("rI").textContent="🔑";$("rM").innerHTML=`<span style="font:64px 'Bebas Neue';letter-spacing:10px;color:#fff">${p}</span><br>Shown only once. Note it down now, then tap to close.`}
-function tab(t){T=t;window._fm=1;ar()}
-let msig="";function ar(){if(!st)return;if(T==="manage"){const f=document.activeElement;if(f&&/INPUT|SELECT/.test(f.tagName)&&f.closest("#atab"))return;const sg=JSON.stringify([st.ccs.map(c=>[c.name,c.status]),st.volunteers]);if(sg===msig&&!window._fm)return;msig=sg;window._fm=0}$("gst").textContent="GAME: "+st.game.toUpperCase();$("atab").innerHTML={live:live,logs:logs,rank:rank,manage:manage}[T]()}
+function tab(t){T=t;window._fm=1;ar();if(t==="dares")loadDares()}
+let msig="";function ar(){if(!st)return;if(T==="manage"){const f=document.activeElement;if(f&&/INPUT|SELECT/.test(f.tagName)&&f.closest("#atab"))return;const sg=JSON.stringify([st.ccs.map(c=>[c.name,c.status]),st.volunteers]);if(sg===msig&&!window._fm)return;msig=sg;window._fm=0}if(T==="dares"){if(!window._fm)return;window._fm=0}bd();$("gst").textContent="GAME: "+st.game.toUpperCase();$("atab").innerHTML={live:live,logs:logs,rank:rank,manage:manage,alerts:alertsTab,dares:daresTab}[T]()}
 setInterval(()=>{if($("clk"))$("clk").textContent=new Date().toLocaleTimeString();if(!st)return;const d=Date.now()-st.at;document.querySelectorAll(".tk").forEach(e=>e.textContent=ms(Number(e.dataset.b)+(e.dataset.r==="1"?d:0)))},1000);
 function live(){const q=n=>`'${n.replace(/'/g,"\\'")}'`,n=k=>st.ccs.filter(c=>c.status===k).length,N=st.ccs.length;
- const SS=[["Running",n("Running")],["Finished",n("Finished")],["Pending dares",st.ccs.filter(c=>c.pending).length],["Total scans",st.ccs.reduce((a,c)=>a+c.scans,0)],["CCs online",st.ccs.filter(c=>c.online).length+"/"+N],["CCs logged in",st.ccs.filter(c=>c.loggedAt).length+"/"+N]];
+ const SS=[["Running",n("Running")],["Finished",n("Finished")],["Pending dares",st.ccs.filter(c=>c.pending).length],["Total scans",st.ccs.reduce((a,c)=>a+c.scans,0)],["CCs online",st.ccs.filter(c=>c.online).length+"/"+N],["CCs logged in",st.ccs.filter(c=>c.loggedAt).length+"/"+N],["Open alerts",(st.alerts||[]).length]];
  const sh=SS.map(([k,v])=>{const b=pv[k]!==undefined&&pv[k]!==v;pv[k]=v;return`<div class="${b?"bump":""}"><b>${v}</b>${k}</div>`}).join("");
  return`<div class="stats">${sh}</div><div class="cg">`+st.ccs.map(c=>{const r=c.status==="Running"?1:0,fin=["Finished","Ended"].includes(c.status),lg=c.online?["on","● ONLINE"]:c.loggedAt?["lo","● LOGGED IN · OFFLINE"]:["no","○ NOT LOGGED IN"];
  return`<div class="cc ${c.pending?"pend":""} ${c.status}"><div class="cch"><span class="em">${ex(c.name)[0]}</span><b>${c.name}</b><span class="ch ${c.status.replace(" ","")}">${c.status}</span></div>
@@ -204,7 +208,7 @@ function manage(){const cc=st.ccs,vs=st.volunteers||[],opts=cc.map(c=>`<option v
 <table><tr><th>Volunteer</th><th>Assigned CC</th><th>Verified</th><th></th></tr>${vs.map(v=>`<tr><td><b>${esc(v.name)}</b></td><td><select data-n="${esc(v.name)}" onchange="as(this.dataset.n,this.value)" style="margin:0;padding:6px">${cc.map(c=>`<option value="${esc(c.name)}" ${c.name===v.cc?"selected":""}>${esc(c.name)}</option>`).join("")}</select></td><td>${v.verified}</td><td>${bt("vol",v.name,"rv")}</td></tr>`).join("")}</table></div>
 <div class="c hud"><h3>Admin account</h3><div class="row"><input id="an" placeholder="Display name (now: ${esc(st.adminName||"Admin")})"><input id="ap" placeholder="New admin PIN (optional)" inputmode="numeric"><input id="ac" type="password" placeholder="Current admin PIN (required)"><button style="flex:0 0 auto;width:auto" onclick="sad()">Save</button></div></div>
 <div class="c"><h3>Game Reset</h3><button class="r" onclick="rg()">🔄 Reset entire game (after testing)</button>
-<h3>QR</h3><button onclick="printQR()">🖨 50 QR print sheet</button><p>Dare instructions are edited in the Google Sheet: tab “QR Database”, column D.</p></div>`}
+<h3>QR codes</h3><div class="row"><button class="r" onclick="shuf()">🔀 Shuffle QR mapping</button><button onclick="qrPdf()">📄 Download QR PDF (1 per page)</button></div><p>Shuffle first (only before printing), then download the PDF. Dares are edited in the Dares tab.</p></div>`}
 function rg(){if(confirm("All scans, timers, progress and penalties will be DELETED. PINs, CCs, volunteers and QR codes are kept. Reset the game?")&&confirm("Final confirmation: reset everything?"))A("resetGame")}
 function ac(){const n=$("ncc").value.trim().toUpperCase();if(n)A("addCC",0,{name:n,pin:$("ncp").value.trim()});else alert("Enter a CC name")}
 function rc(n){if(confirm("Remove "+n+"? Its login and its volunteers will also be removed."))A("removeCC",0,{cc:n})}
@@ -216,8 +220,22 @@ function ren(role,n){const v=prompt("New name for "+n+":",n);if(v&&v.trim()&&v.t
 function spin(role,n){const v=prompt("Set a custom PIN for "+n+" (4–8 digits):");if(v&&v.trim())A("setPin",0,{role,name:n,pin:v.trim()})}
 function sad(){const o={name:$("an").value.trim(),pin:$("ap").value.trim(),current:$("ac").value};if(!o.current)return alert("Enter your current admin PIN");if(!o.name&&!o.pin)return alert("Enter a new display name or a new PIN");A("setAdmin",0,o).then(()=>{if(st&&st.adminName){S.name=st.adminName;localStorage.setItem("u",JSON.stringify(S));$("who").textContent=S.name}})}
 function csv(){const H=["Rank","CC","Actual","Penalty (min)","Adjusted","Resets","Dares done","Dares failed","Top 4"],t=[H,...st.ranking.map(r=>[r.rank,r.name,ms(r.actualMs),r.penaltySec/60,ms(r.adjustedMs),r.resets,r.daresDone,r.daresFailed,r.qualified?"Yes":"No"])].map(r=>r.map(x=>'"'+x+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="unmesh-results.csv";a.click()}
-function printQR(){const base=location.origin+location.pathname,box=document.createElement("div"),imgs=[];
- for(let i=1;i<=50;i++){const id="QR"+String(i).padStart(3,"0");box.innerHTML="";new QRCode(box,{text:base+"?id="+id,width:256,height:256,correctLevel:QRCode.CorrectLevel.H});imgs.push([id,box.querySelector("canvas").toDataURL()])}
- const w=window.open("");w.document.write("<style>body{font-family:sans-serif}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.q{text-align:center;border:1px dashed #999;padding:6px;page-break-inside:avoid}img{width:100%}<\/style><div class=g>"+imgs.map(x=>`<div class=q><img src="${x[1]}"><b>${x[0]}</b></div>`).join("")+"</div>");w.document.close();setTimeout(()=>w.print(),500)}
+const AL={RAPID_SCAN:"Rapid scan",DUPLICATE_SCAN:"Duplicate scan",SCAN_BURST:"Scan burst",INVALID_QR:"Invalid QR",LOCKOUT:"Login lockout",WRONG_PIN:"Wrong PIN attempts",CLIENT_JS_ERROR:"App error on phone",CLIENT_PROMISE:"App error on phone",CLIENT_NETWORK:"Phone network issue",CLIENT_CAMERA:"Camera problem"};
+function bd(){const n=(st.alerts||[]).length,b=$("altab");b.textContent="Alerts"+(n?" ("+n+")":"");b.className=n?"r":"g";if(n>(window._na||0))snd("red");window._na=n}
+function alertsTab(){const a=st.alerts||[];return`<div class="c"><h3>Glitch Monitor · ${a.length} open</h3>`+(a.length?`<button class="ok" onclick="A('resolveAllAlerts')">✔ Resolve all</button><table><tr><th>Time</th><th>Who</th><th>Issue</th><th>Details</th><th></th></tr>${a.map(x=>`<tr><td>${tm(x.t)}</td><td>${esc(x.who)}</td><td><b>${AL[x.type]||x.type}</b></td><td>${esc(x.detail)}</td><td><button class="s ok" onclick="A('resolveAlert',0,{id:'${x.id}'})">Resolve</button></td></tr>`).join("")}</table>`:"<p>✅ No open alerts. Everything looks healthy.</p>")+"</div>"}
+async function loadDares(){try{window._dares=(await api("getDares")).dares;window._fm=1;ar()}catch(e){alert(e.message)}}
+function daresTab(){const d=window._dares;if(!d)return'<div class="c">Loading…</div>';return`<div class="c"><h3>Dares (25)</h3><p>Each Dare number is linked to its QR automatically. Keep every dare doable in 1–2 minutes in front of the volunteer.</p>${d.map(x=>`<label>Dare ${x.n}</label><textarea id="dr${x.n}" rows="2">${esc(x.text)}</textarea>`).join("")}<button onclick="saveDares()">💾 Save all dares</button></div>`}
+async function saveDares(){const items=Array.from({length:25},(_,k)=>({n:k+1,text:$("dr"+(k+1)).value.trim()}));if(items.some(x=>!x.text)&&!confirm("Some dares are empty. Save anyway?"))return;acting=true;toast("Saving…");try{await api("setDares",{items});window._dares=items;toast("✔ Dares saved");setTimeout(()=>toast(""),1800)}catch(e){alert(e.message);toast("")}acting=false}
+function shuf(){if(confirm("This randomly re-assigns which QR is a Number, Dare or Blank. Do it ONLY before printing. Any QR printed earlier will stop matching. Continue?")&&confirm("Final confirmation: shuffle the QR mapping?"))A("shuffleQR")}
+async function qrPdf(){if(!window.jspdf)return alert("PDF library not loaded. Check your internet and retry.");
+ const ls=$("logo").style.display!=="none"?$("logo").src:null,img=ls?await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=ls}):null;
+ const base=location.origin+location.pathname,box=document.createElement("div"),doc=new jspdf.jsPDF({unit:"mm",format:"a4"});acting=true;
+ for(let i=1;i<=50;i++){const id="QR"+String(i).padStart(3,"0");toast("Building PDF… "+i+"/50");box.innerHTML="";new QRCode(box,{text:base+"?id="+id,width:512,height:512,correctLevel:QRCode.CorrectLevel.H});
+  const c=document.createElement("canvas");c.width=c.height=1200;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1200,1200);x.imageSmoothingEnabled=false;x.drawImage(box.querySelector("canvas"),0,0,1200,1200);
+  if(img){const R=150;x.imageSmoothingEnabled=true;x.fillStyle="#fff";x.beginPath();x.arc(600,600,R+20,0,7);x.fill();x.save();x.beginPath();x.arc(600,600,R,0,7);x.clip();const k=Math.max(2*R/img.width,2*R/img.height);x.drawImage(img,600-img.width*k/2,600-img.height*k/2,img.width*k,img.height*k);x.restore();x.strokeStyle="#111";x.lineWidth=8;x.beginPath();x.arc(600,600,R+2,0,7);x.stroke()}
+  if(i>1)doc.addPage();doc.setFont("helvetica","bold");doc.setFontSize(30);doc.text("UNMESH 2K27",105,28,{align:"center"});doc.setFont("helvetica","normal");doc.setFontSize(14);doc.text("QR : THE SEQUENCE",105,37,{align:"center"});
+  doc.addImage(c.toDataURL("image/jpeg",.92),"JPEG",15,50,180,180);doc.setFont("helvetica","bold");doc.setFontSize(26);doc.text(id,105,250,{align:"center"});doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text("Scan with the UNMESH game scanner",105,262,{align:"center"});
+  await new Promise(r=>setTimeout(r,0))}
+ doc.save("UNMESH-QR-codes.pdf");acting=false;toast("✔ PDF ready");setTimeout(()=>toast(""),2500)}
 init();
 </script></body></html>
